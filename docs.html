@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation — Agent Browser</title>
+<meta name="description" content="Complete, plain-language documentation for Agent Browser: install, use the agent, saved links, automation, files, privacy, and troubleshooting.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="docs-body">
+<nav class="nav">
+  <a class="brand" href="index.html"><span class="brand-dot"></span>Agent&nbsp;Browser</a>
+  <div class="nav-links mono">
+    <a href="index.html">HOME</a>
+    <a href="docs.html" aria-current="page">DOCS</a>
+    <a href="donate.html">DONATE</a>
+    <a class="nav-cta" href="index.html#download">DOWNLOAD ↓</a>
+  </div>
+</nav>
+
+<div class="docs-wrap">
+  <aside class="docs-side">
+    <input id="docFilter" type="search" placeholder="Filter documentation…" aria-label="Filter documentation">
+    <nav id="docNav">
+      <h4>Start here</h4>
+      <a href="#install">Install the app</a>
+      <a href="#first-run">Your first session</a>
+      <a href="#talking">Asking the agent</a>
+      <h4>Everyday use</h4>
+      <a href="#saved-links">Saved links (your accounts)</a>
+      <a href="#automation">Clicks, forms &amp; dragging</a>
+      <a href="#files">Shared files &amp; uploads</a>
+      <a href="#screens">Pages, popups &amp; screenshots</a>
+      <h4>Good to know</h4>
+      <a href="#privacy">Privacy &amp; safety</a>
+      <a href="#updates">Updates</a>
+      <a href="#trouble">Troubleshooting</a>
+    </nav>
+  </aside>
+
+  <main class="docs-main" id="content">
+    <article id="install" class="doc">
+      <h2>Install the app</h2>
+      <p>Download <b>AgentBrowser-Setup-0.6.11.exe</b> from the home page and double-click it. No administrator rights are needed — the app installs only for your user.</p>
+      <ul>
+        <li><b>Requirements:</b> Windows 10 or 11 (64-bit), roughly 60 MB of disk space.</li>
+        <li>The installer creates a desktop and Start-menu shortcut.</li>
+        <li>Updates: the app checks for new versions and verifies them before installing — you approve every update.</li>
+      </ul>
+    </article>
+
+    <article id="first-run" class="doc">
+      <h2>Your first session</h2>
+      <p>Agent Browser has two panels: your <b>pages on the right</b>, and the <b>agent on the left</b>.</p>
+      <ol>
+        <li>Open the app. The left panel is the agent — wait a few seconds for it to start.</li>
+        <li>Use the address bar or the New Tab shortcuts to go where you want.</li>
+        <li>Sign in to sites exactly as you normally would — yourself, in your own session.</li>
+        <li>Type what you want in the agent panel and watch it work in the page.</li>
+      </ol>
+      <p>You can dock the agent panel to the bottom if you prefer a wide view.</p>
+    </article>
+
+    <article id="talking" class="doc">
+      <h2>Asking the agent</h2>
+      <p>Talk like a person. The agent reads the real page — text, buttons, forms, media — before it acts.</p>
+      <ul>
+        <li>“Search for budget gaming laptops and compare the top three.”</li>
+        <li>“Open my Facebook page and post this video.”</li>
+        <li>“Fill the form with these details and stop before submitting.”</li>
+      </ul>
+      <p>The agent explains each step in one line as it works. It never publishes, submits, buys, or installs anything without your approval.</p>
+    </article>
+
+    <article id="saved-links" class="doc">
+      <h2>Saved links (your accounts)</h2>
+      <p>Open <b>Settings</b> in the panel header, next to <b>Files</b>. Enter the links for your own Facebook page, TikTok, GitHub — or add anything custom with a name and a link — then press <b>Save</b>.</p>
+      <ul>
+        <li>Your links appear as shortcuts on the New Tab page (marked with a green dot).</li>
+        <li>Any new agent session can find “my Facebook page” instantly — no re-explaining.</li>
+        <li>Links are stored only on this PC, in your user profile, and contain links only — never passwords.</li>
+      </ul>
+    </article>
+
+    <article id="automation" class="doc">
+      <h2>Clicks, forms &amp; dragging</h2>
+      <p>The agent clicks elements directly — exact and reliable — and confirms that each click actually changed the page. Forms are filled with proper keystrokes, so sites react normally.</p>
+      <p>Dragging is fully supported: reorderable lists, sliders, and canvas apps. For tricky controls the agent uses a real mouse drag; for sliders and canvases it uses precise in-page drags without moving your cursor.</p>
+    </article>
+
+    <article id="files" class="doc">
+      <h2>Shared files &amp; uploads</h2>
+      <p>Press <b>Files</b> in the panel header to open the shared folder drawer. Drag files in — the agent can use them. The agent can also save drafts, reports, and downloads there for you.</p>
+      <p>This is the hand-off point between your computer and the agent: files go in and out through one folder you control.</p>
+    </article>
+
+    <article id="screens" class="doc">
+      <h2>Pages, popups &amp; screenshots</h2>
+      <p>The agent reads pages as structured text — fast and cheap. Popups inside the page (dialogs, cookie screens, dropdowns) are readable like any other content.</p>
+      <ul>
+        <li>Screenshots are a last resort, and default to a small, fast capture of just the needed element.</li>
+        <li>JavaScript alert/confirm boxes and separate pop-up windows are current limitations; prefer in-page flows when possible.</li>
+      </ul>
+    </article>
+
+    <article id="privacy" class="doc">
+      <h2>Privacy &amp; safety</h2>
+      <ul>
+        <li><b>Local-first:</b> pages, files, and actions stay on your PC.</li>
+        <li><b>Passwords are untouchable:</b> the agent can never read or type them — the one hard rule.</li>
+        <li><b>You approve the big things:</b> publishing, submitting, buying, and updates always need your go-ahead.</li>
+        <li><b>Full action log:</b> every agent action is recorded locally so you can audit what happened.</li>
+      </ul>
+    </article>
+
+    <article id="updates" class="doc">
+      <h2>Updates</h2>
+      <p>The app checks for new versions from the terminal header (“Check for updates”). New installers are verified before they run, and installing is always your choice.</p>
+      <p>Tip: restart the app after an update so the agent panel picks up the new tools.</p>
+    </article>
+
+    <article id="trouble" class="doc">
+      <h2>Troubleshooting</h2>
+      <ul>
+        <li><b>The agent's browser tools are missing:</b> restart the app (and the agent session) after an update — tools load at session start.</li>
+        <li><b>Taskbar shows a generic icon:</b> fixed in 0.6.11; if Windows still caches it, pin the app or sign out/in once.</li>
+        <li><b>The agent says “layout is stale”:</b> the page changed — it will refresh its view automatically; nothing for you to do.</li>
+        <li><b>A page can't be read as text:</b> canvas/video content has no text — the agent captures just that region instead of the whole screen.</li>
+      </ul>
+    </article>
+
+    <p class="doc-foot">Missing something? Every release adds what users ask for most — tell the agent in the panel, or file an issue on GitHub.</p>
+  </main>
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>

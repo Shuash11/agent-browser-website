@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donate — Agent Browser</title>
+<meta name="description" content="Agent Browser is free and built by one developer. Support the project via GitHub Sponsors, GCash, MariBank or GoTyme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="frame" aria-hidden="true"></div>
+
+<nav class="nav">
+  <a class="brand" href="index.html"><span class="brand-dot"></span>AGENT-BROWSER</a>
+  <div class="nav-links mono">
+    <a href="index.html">HOME</a>
+    <a href="docs.html">DOCS</a>
+    <a href="donate.html" aria-current="page">DONATE</a>
+    <a class="nav-cta" href="index.html#download">DOWNLOAD ↓</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <p class="eyebrow reveal">SUPPORT THE PROJECT</p>
+  <h1 class="reveal">Keep the<br><em>lights on.</em></h1>
+  <p class="sub reveal">Agent Browser is built by <b style="color:var(--text)">one developer</b>, in beta, for free —
+  between jobs, on an 8&nbsp;GB laptop, fueled by coffee and the occasional “it works!”.
+  If it saved you time today, a coffee keeps the updates coming.</p>
+  <p class="mono dl-side reveal" style="margin-top:-6px">NO PAYWALLS · NO LOCKED FEATURES · JUST MOTIVATION</p>
+</header>
+
+<section class="section" style="padding-top:24px">
+  <div class="dl-panel reveal">
+    <div class="dl-info">
+      <p class="mono dl-ver">♥ SPONSOR ON GITHUB</p>
+      <p class="dl-copy">One-time or monthly, straight to the developer. GitHub handles the receipt, you get a warm feeling and faster updates.</p>
+    </div>
+    <a class="btn-fill" href="https://github.com/sponsors/Shuash11" target="_blank" rel="noopener"><span>Sponsor on GitHub ↗</span></a>
+  </div>
+
+  <p class="qr-heading mono reveal">— OR SCAN FROM YOUR PHONE —</p>
+  <div class="qr-grid reveal">
+    <button class="qr-card" data-qr="assets/qr-gcash.png" data-app="GCash" type="button">
+      <span class="qr-frame"><img src="assets/qr-gcash.png" alt="GCash donation QR" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="qr-empty mono">QR SOON</span></span>
+      <span class="qr-name mono">GCASH</span>
+      <span class="qr-hint">tap to scan</span>
+    </button>
+    <button class="qr-card" data-qr="assets/qr-maribank.png" data-app="MariBank" type="button">
+      <span class="qr-frame"><img src="assets/qr-maribank.png" alt="MariBank donation QR" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="qr-empty mono">QR SOON</span></span>
+      <span class="qr-name mono">MARIBANK</span>
+      <span class="qr-hint">tap to scan</span>
+    </button>
+    <button class="qr-card" data-qr="assets/qr-gotyme.png" data-app="GoTyme" type="button">
+      <span class="qr-frame"><img src="assets/qr-gotyme.png" alt="GoTyme donation QR" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="qr-empty mono">QR SOON</span></span>
+      <span class="qr-name mono">GOTYME</span>
+      <span class="qr-hint">tap to scan</span>
+    </button>
+  </div>
+
+  <p class="mono dl-side reveal">100% GOES TO DEVELOPMENT · HOSTING IS FREE · COFFEE IS FUEL</p>
+</section>
+
+<div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-label="Donation QR code">
+  <div class="qr-modal-backdrop" data-close></div>
+  <div class="qr-modal-box">
+    <button class="qr-close mono" type="button" data-close aria-label="Close">ESC / CLOSE ✕</button>
+    <img id="qrModalImg" src="" alt="Donation QR code">
+    <p class="mono" id="qrModalApp"></p>
+    <p class="qr-modal-hint mono">SCAN WITH YOUR APP · ANY AMOUNT HELPS</p>
+  </div>
+</div>
+
+<footer class="footer mono">
+  <span>AGENT-BROWSER</span><span>LOCAL-FIRST · WINDOWS · BETA</span><span><a href="docs.html">DOCS</a> / <a href="index.html#download">DOWNLOAD</a></span>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

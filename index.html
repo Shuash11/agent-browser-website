@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Browser — a browser with an agent built in</title>
+<meta name="description" content="Agent Browser puts a working AI agent beside your pages. It reads pages, clicks, fills forms, drags and publishes — locally, on Windows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="frame" aria-hidden="true"></div>
+
+<nav class="nav">
+  <a class="brand" href="index.html"><span class="brand-dot"></span>AGENT-BROWSER</a>
+  <div class="nav-links mono">
+    <a href="#features">01 FEATURES</a>
+    <a href="#how">02 HOW</a>
+    <a href="docs.html">03 DOCS</a>
+    <a href="donate.html">04 DONATE</a>
+    <a class="nav-cta" href="#download">DOWNLOAD ↓</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <p class="eyebrow reveal">v0.6.11 — WINDOWS 10/11 — NO ADMIN — FREE BETA</p>
+  <h1 class="reveal">A browser that<br><em>works while</em> you work.</h1>
+  <p class="sub reveal">An AI agent lives beside your pages. It reads the real page —
+  not a screenshot — then clicks, fills, drags and publishes for you.
+  Passwords stay untouchable. Everything runs on your PC.</p>
+  <div class="cta reveal">
+    <a class="btn-fill" href="#download"><span>Download the .exe</span></a>
+    <a class="btn-line" href="docs.html"><span>Read the docs</span></a>
+  </div>
+
+  <figure class="console reveal" id="stage">
+    <div class="console-bar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="console-title">agent-browser — live session</span>
+      <span class="console-live">● LIVE</span>
+    </div>
+    <div class="console-body">
+      <img src="assets/shot-app.png" alt="Agent Browser: agent terminal beside the browser, saved accounts on the new tab">
+      <div class="anno a1"><span class="anno-line"></span><span class="anno-label">AGENT PANEL — reads, clicks, types</span></div>
+      <div class="anno a2"><span class="anno-line"></span><span class="anno-label">YOUR SAVED ACCOUNTS — green dot = yours</span></div>
+      <div class="anno a3"><span class="anno-line"></span><span class="anno-label">ANY PAGE — full page structure, not pixels</span></div>
+    </div>
+  </figure>
+
+  <div class="ticker mono reveal" id="ticker" aria-label="Example of real agent tool activity">
+    <span class="ticker-label">AGENT LOG</span>
+    <div class="ticker-lines" id="tickerLines"></div>
+  </div>
+</header>
+
+<div class="marquee mono" aria-hidden="true">
+  <div class="marquee-track">
+    <span>READS PAGES</span><span>CLICKS EXACTLY</span><span>FILLS FORMS</span><span>DRAGS SLIDERS</span><span>VERIFIES EVERY CLICK</span><span>NEVER TOUCHES PASSWORDS</span><span>RUNS ON YOUR PC</span><span>PUBLISHES FOR YOU</span>
+    <span>READS PAGES</span><span>CLICKS EXACTLY</span><span>FILLS FORMS</span><span>DRAGS SLIDERS</span><span>VERIFIES EVERY CLICK</span><span>NEVER TOUCHES PASSWORDS</span><span>RUNS ON YOUR PC</span><span>PUBLISHES FOR YOU</span>
+  </div>
+</div>
+
+<section id="features" class="section">
+  <h2 class="sec-title reveal"><span class="mono sec-no">01</span> What it actually does</h2>
+  <div class="rows">
+    <div class="row reveal"><span class="mono row-no">01</span><div><h3>Reads the real page</h3><p>Text, buttons, forms, dialogs, video state — captured as structure, not pixels. That is why it is accurate where screenshot-driven tools guess.</p></div><span class="row-tag mono">browser_page_state</span></div>
+    <div class="row reveal"><span class="mono row-no">02</span><div><h3>Clicks like a person, aims like a machine</h3><p>Element-targeted clicks with a fingerprint check after every one — if the page didn't change, the agent knows immediately.</p></div><span class="row-tag mono">browser_click_id verify</span></div>
+    <div class="row reveal"><span class="mono row-no">03</span><div><h3>Drags for real</h3><p>Reorderable lists, sliders, canvas apps. Synthetic in-page drags when possible, a real mouse drag when a site demands it.</p></div><span class="row-tag mono">browser_drag_id</span></div>
+    <div class="row reveal"><span class="mono row-no">04</span><div><h3>Remembers your accounts</h3><p>Save your pages once in Settings. Every new session knows which Facebook page is yours — marked with a green dot on your shortcuts.</p></div><span class="row-tag mono">saved_links.json</span></div>
+    <div class="row reveal"><span class="mono row-no">05</span><div><h3>Swaps files with you</h3><p>Drop files into the app for the agent to use; it writes drafts and downloads back to the same folder.</p></div><span class="row-tag mono">shared folder</span></div>
+    <div class="row reveal"><span class="mono row-no">06</span><div><h3>Keeps passwords out of reach</h3><p>Reading or typing into a password field is refused at the tool level. It is the one rule with no exceptions.</p></div><span class="row-tag mono">hard block</span></div>
+  </div>
+</section>
+
+<section id="how" class="section how">
+  <h2 class="sec-title reveal"><span class="mono sec-no">02</span> Three steps</h2>
+  <div class="how-track">
+    <div class="how-step reveal"><i class="how-dot"></i><h3>Install</h3><p>One installer, under a minute, no admin rights.</p></div>
+    <div class="how-line"></div>
+    <div class="how-step reveal"><i class="how-dot"></i><h3>Sign in as yourself</h3><p>Use sites exactly like always, in your own session.</p></div>
+    <div class="how-line"></div>
+    <div class="how-step reveal"><i class="how-dot"></i><h3>Tell it the goal</h3><p>“Post this video on my page.” You watch it work.</p></div>
+  </div>
+</section>
+
+<section class="section counters-band">
+  <div class="counter reveal"><b class="mono" data-count="40" data-suffix="+">0</b><span>page tools the agent can use</span></div>
+  <div class="counter reveal"><b class="mono" data-count="0">0</b><span>passwords typed — ever</span></div>
+  <div class="counter reveal"><b class="mono" data-count="100" data-suffix="%">0</b><span>local — nothing leaves your PC</span></div>
+  <div class="counter reveal"><b class="mono" data-count="45" data-suffix="/45">0</b><span>checks passing before each release</span></div>
+</section>
+
+<section id="download" class="section dl">
+  <h2 class="sec-title reveal"><span class="mono sec-no">03</span> Get it</h2>
+  <div class="dl-panel reveal">
+    <div class="dl-info">
+      <p class="mono dl-ver">AgentBrowser-Setup-0.6.11.exe</p>
+      <p class="mono dl-meta">28 MB · WINDOWS 10/11 64-BIT · NO ADMIN · SHA-256 528D84B58FD4B1CC…</p>
+      <p class="dl-copy">Free while in beta. The app updates itself — and always asks first.</p>
+    </div>
+    <a class="btn-fill" href="downloads/AgentBrowser-Setup-0.6.11.exe" download><span>Download .exe ↓</span></a>
+  </div>
+  <p class="mono dl-side reveal">DOCS → <a href="docs.html">EVERYTHING THE AGENT CAN DO, IN PLAIN LANGUAGE</a></p>
+</section>
+
+<footer class="footer mono">
+  <span>AGENT-BROWSER</span><span>LOCAL-FIRST · WINDOWS · BETA</span><span><a href="docs.html">DOCS</a> / <a href="donate.html">DONATE</a> / <a href="#download">DOWNLOAD</a></span>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
