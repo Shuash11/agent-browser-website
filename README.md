@@ -16,4 +16,7 @@ Open `index.html` directly, or serve the folder:
 `python -m http.server 8123`
 
 ## Deploy
-`npx vercel deploy --prod --yes`
+Live: https://agent-browser-website-de-vj-oash.vercel.app
+
+Pushes to `main` deploy automatically through the Vercel GitHub integration.
+Manual deploy: `npx vercel deploy --prod --yes`
