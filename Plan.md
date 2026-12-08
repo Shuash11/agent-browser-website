@@ -54,3 +54,140 @@ Replace the static hero screenshot with an actual screen recording of Agent Brow
 - **Second recording (current request):** captured a fresh 80 s desktop recording with FFmpeg `gdigrab` while driving the real Agent Browser session: YouTube search query typed, real mouse moved onto the official Blender result and clicked, watch page opened. Lead reviewed frame sheets; click at ~73.9 s. Published 67.0–79.5 s as `assets/agent-browser-demo.mp4` (12.47 s, H.264/yuv420p, 1680×1050, no audio, 977 KB) with a 1280×800 poster. No crop per user instruction. `RECORDING.md` rewritten.
 - **UI increment:** hero stage now has a labelled ARIA tablist (01 SEARCH / 02 THE CLICK / 03 RESULT) that seeks the video to 1 s / 6.6 s / 8.8 s, a green click flag during 6.4–8 s, progress fill and click/result markers, and a caption that follows the active chapter. `index.html`, `style.css`, `site.js` updated; `node --check site.js`, asset/ID checks and Git diff scope pass. Local preview verified: video playing (`paused=false`, `duration=12.5`), tabs visible, clicking THE CLICK tab selects it green and seeks to the click moment. Narrow-width layout was reviewed in CSS but not visually exercised (browser zoom keys unavailable); deployment/vercel preview remains unchanged. No commit/push/deploy.
 - Reviewer pass (stopped at user request) found two actionable issues, fixed: chapter tabs no longer auto-change while the video loops (`sync()` only updates progress and the click flag), and `object-fit: contain` now guarantees the full uncropped frame. Progress markers were aligned to the 6.6 s / 8.8 s seek points (53% / 71%). Caption and stage title now explicitly name **OpenCode** and state that nothing is scripted, per the user's instruction. Remaining review notes (ticker removal, section numbering, reduced-motion autoplay) were checked against the actual HEAD version and/or are explicit user decisions, so no change was made.
+
+---
+
+## Release: 0.7.0 (2026-12-08/09)
+
+The user authorized a bump and push, then confirmed two decisions with the Lead:
+- **Version: 0.7.0** (minor — the install shape changes from 28 MB to a 55 MB download / ~130 MB
+  installed, and a private Python runtime is added, so a patch number would misrepresent the change).
+- **Scope: full release** — merge to `main` and push, tag `v0.7.0`, let the tag-triggered CI build
+  and publish the new `.exe`, then point the website at it and deploy.
+
+The app release is executed by the release manager (session `ses_da9a391a3ffe90s3KKkoKrUsdH`) against
+`C:\Users\joashua\AppData\Local\Temp\opencode\agent-browser-release-integration`, remote
+`github.com/Shuash11/agent-browser`. The Lead owns the website repository as a separate release target.
+
+### Blocker found and resolved: the installer no longer lives in this repository
+
+The website served the installer from `downloads/AgentBrowser-Setup-0.6.11.exe` (28 MB), committed to the
+repo. The Vercel project runs on the **Hobby** plan, whose static-upload limit is 100 MB.
+
+Verified empirically, not assumed: a preview deployment of the site with a 135 MB file in `downloads/`
+failed with `Error: File size limit exceeded (100 MB)` from `vercel deploy`. The same site without the
+large file deployed **Ready** in 2 s.
+
+The published 0.7.0 installer turned out to be **54,718,046 bytes** (55 MB), because NSIS compresses the
+127.6 MB staged tree — so it would in fact have fitted under the Vercel limit. The hosting was moved to the
+**GitHub release asset** anyway, for two stronger reasons:
+
+- **One authoritative copy.** The 0.6.11 installer committed here was a *different build* from the one GitHub
+  served for the same version (28,168,423 bytes here vs 27,819,000 on the release). The site therefore
+  advertised a checksum for a file the app's own updater would never install. GitHub Releases is where the
+  updater fetches from, so one checksum now covers both paths.
+- **No large binaries in git.** The next installer could exceed the limit again, and every release would add
+  its full size to the repository history permanently.
+
+`downloads/` was removed and the website README now explains the reasoning.
+
+### Integrity of the advertised checksum
+
+`index.html` advertises the asset's real size and SHA-256. These are written from the published asset
+itself: the release asset is downloaded, its bytes are hashed locally, and the result is compared against
+the digest GitHub reports for the asset before the page is patched. A mismatch aborts the update, so the
+page can never advertise a checksum that does not match the file it links to.
+
+Verified for v0.7.0: downloaded 54,718,046 bytes, SHA-256
+`7D3F34283175B52E5DDD498F21B8304D83ED87D8416A4A0E7CF2CB301F4CB546`, matching GitHub's reported digest
+exactly. The page shows `55 MB` and the first twelve hex digits of that digest.
+
+### Delegation ledger
+
+| Task | Specialist | Mode | Session ID | Scope | State | Result | Integration |
+|---|---|---|---|---|---|---|---|
+| App 0.7.0 release | release-manager | Background | `ses_da9a391a3ffe90s3KKkoKrUsdH` | agent-browser repo: commit, merge `origin/main`, bump to 0.7.0, push, tag, monitor CI | Running | Pending | — |
+| Website 0.7.0 release | release-manager | Foreground (same session) | `ses_da9a391a3ffe90s3KKkoKrUsdH` | website repo: commit and push the updated site | Pending | — | — |
+
+### Known limitation
+
+The release notes GitHub publishes for `v0.7.0` are the workflow's existing text: they describe the
+harness-identity feature from an earlier release alongside the new bundle contents. The notes were left
+alone because rewriting them would mean editing `.github/workflows/release.yml`, which is release
+automation rather than approved work — flagged here for a follow-up.
+
+---
+
+## Feature: documentation expansion + agent-harness explanation (2026-12-08)
+
+User request: improve the Documentation and Website sections — documentation should cover what real app docs normally
+contain (backed by web search), and the site must explain what agent harnesses are and which ones are available
+(OpenCode is the one targeted). Companion app work: the installer ships the full package and the "+ Terminal" button
+stops corrupting UI state (tracked in the app repo's `Plan.md`).
+
+### Requirements and decisions
+
+| # | Requirement | Decision |
+|---|---|---|
+| W1 | Docs must gain web-search-backed content covering what real app docs normally contain | Expand the docs page from 10 to 23 sections: install, requirements, first run, concepts, MCP servers, configuration, permissions, data/privacy, troubleshooting, FAQ, uninstall, accessibility, releases, support, licence |
+| W2 | Website must explain what agent harnesses are and which are available | Dedicated docs section `#harnesses` plus a homepage section; a 10-harness table verified against each project's own documentation |
+| W3 | Search must actually work | The pre-existing sidebar filter box had no behaviour — implement it: filter, highlight, sidebar sync, TOC sync, result count, empty state, `/` and `Ctrl+K` shortcuts |
+| W4 | The docs must match the app's real behaviour | Every claim checked against the app source (tool counts, policy defaults, storage paths, log files, licence, no telemetry) |
+
+### Verified facts the copy is built on
+
+47 `browser_*` MCP tools and 18 `observer_*` tools (counted from `src/mcp.rs` and `visual-observer/mcp_server.py`);
+MIT licence © 2026 Shuash11; staged install 127.6 MB (runtime/python 93.6 MB); zero telemetry matches in the source;
+`agent-policy.json` defaults (`allow_password_entry:false`, `allow_outside_viewport:true`, `allow_new_tabs`,
+`allow_url_navigation`, `allow_close_last_tab`, `fresh_layout_actions`); storage paths (`%USERPROFILE%\Agent Browser\shared`,
+`saved-links.json`, `%USERPROFILE%\.config\opencode\opencode.json`, app-root `data/webview`, `logs/actions.jsonl`,
+`logs/terminal-actions.jsonl`, `data/update-state.json`, `local-model.json`); no app-level custom keyboard shortcuts.
+
+The harness table was checked against each project's own documentation on **8 December 2026**: OpenCode, Claude Code,
+Gemini CLI, Codex CLI, Aider (MCP support **not confirmed** — stated as such), Continue, Cline, Roo Code, Goose,
+OpenHands.
+
+### Work packages (Lead-implemented, direct)
+
+1. `docs.html` — 10 → 23 sections, on-page TOC, last-updated stamp, tables/callouts/definition lists/keys.
+2. `site.js` — documentation search: per-section highlight with a saved-HTML restore, sidebar group + TOC sync,
+   result count, empty state, keyboard shortcuts, scroll-spy.
+3. `style.css` — doc components (TOC, tables, callouts, keys, definitions) and responsive fixes.
+4. `index.html` — homepage `#harnesses` section, renumbered nav and section titles, test counter updated to 65/65.
+
+### Delegation ledger
+
+| Task | Specialist | Mode | Session ID | Scope | State | Result | Integration |
+|---|---|---|---|---|---|---|---|
+| (none) | — | Direct (Lead) | — | Docs page, search JS, CSS, homepage section | Integrated | Verified below | In-tree, uncommitted |
+
+No background assignments were made: the website work is a single tightly-coupled HTML/CSS/JS change set verified by
+one browser-driven harness, so delegation would not have added value.
+
+### Verification (actual commands and observed results, final tree)
+
+| Check | Command | Result |
+|---|---|---|
+| Docs functional | `ab-term-repro/verify-docs.mjs` | **14/14 passed** — 23 sections, 23 sidebar links in 5 groups, TOC matches the sections, 5 tables, 6 callouts, 57 in-page links all resolve, search narrows (11 visible / 12 hidden), 40 highlights, sidebar and TOC follow, count reported, empty state shown, clearing restores every section with 0 leftover marks, `/` focuses the search box, no page errors |
+| Docs responsive | `ab-term-repro/verify-docs-responsive.mjs` | **23/23 passed** — no unintended horizontal scrolling at 1400/1024/900/768/390/320 px, sidebar stacks below 900 px, TOC drops to one column below 780 px, wide tables scroll inside their own box, wide code samples scroll inside their own box, 200% text zoom causes no horizontal scrolling; 4 screenshots captured and visually inspected |
+| Homepage | `ab-term-repro/verify-home.mjs` | **12/12 passed** — harness section present with 4 rows, links to `docs.html#harnesses`, section numbers 01–04 in order, nav points at the harness section, test counter matches the current suite (65/65), all in-page links resolve, no horizontal scrolling at 1400/900/390/320 px, no page errors; screenshot visually inspected |
+| JS syntax | `node --check site.js` | exit 0 |
+
+### Bugs found and fixed during verification
+
+- **Shared dirty flag left highlights behind.** Clearing the search restored the sections but kept 39 `<mark>`
+  elements, because one flag was shared across all sections. Fixed by tracking the state per section.
+- **Responsive grid blowout at mobile widths.** Grid items default to `min-width: auto`, so wide tables and code
+  samples pushed the page to 591 px at a 390 px viewport. Fixed with `min-width: 0` on the grid children, `overflow-x:
+  auto` on code samples and table wrappers, and `overflow-wrap: anywhere` on inline code.
+- **Mobile sidebar pushed the content far below the fold.** Fixed by laying the index out in columns between 560 and
+  900 px, dropping to one column with a capped, scrollable sidebar below 560 px.
+- **Dead code.** `clearMarks()` in `site.js` was superseded by the per-section HTML restore and removed.
+
+### Known limitations / not done
+
+- **No commit, push or deploy.** The user did not authorize release work. The live site
+  (`https://agent-browser-website-de-vj-oash.vercel.app`) still serves the previous content.
+- The homepage still advertises the shipped **0.6.11 / 28 MB** download, which describes the currently published
+  installer rather than the unreleased build; the docs page states the next installer's ~130 MB.
+- The docs "Last updated" stamp is a literal date (8 December 2026), not a build-time value.

@@ -6,7 +6,7 @@
 <title>Documentation — Agent Browser</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="assets/app.ico" type="image/x-icon">
-<meta name="description" content="Complete, plain-language documentation for Agent Browser: install, use the agent, saved links, automation, files, privacy, and troubleshooting.">
+<meta name="description" content="Complete, plain-language documentation for Agent Browser: install, system requirements, agent harnesses, MCP servers, configuration, privacy, shortcuts, troubleshooting and uninstall.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="docs-body">
@@ -22,45 +22,124 @@
 
 <div class="docs-wrap">
   <aside class="docs-side">
-    <input id="docFilter" type="search" placeholder="Filter documentation…" aria-label="Filter documentation">
+    <div class="doc-search">
+      <input id="docFilter" type="search" placeholder="Search the docs…" aria-label="Search documentation"
+             autocomplete="off" spellcheck="false">
+      <span id="docCount" class="doc-count mono" role="status" aria-live="polite"></span>
+    </div>
     <nav id="docNav">
       <h4>Start here</h4>
       <a href="#install">Install the app</a>
+      <a href="#requirements">System requirements</a>
       <a href="#first-run">Your first session</a>
       <a href="#talking">Asking the agent</a>
+      <h4>Understand it</h4>
+      <a href="#concepts">How Agent Browser works</a>
+      <a href="#harnesses">Agent harnesses</a>
+      <a href="#mcp">The MCP servers</a>
+      <a href="#config">Settings & configuration</a>
       <h4>Everyday use</h4>
       <a href="#saved-links">Saved links (your accounts)</a>
-      <a href="#automation">Clicks, forms &amp; dragging</a>
-      <a href="#files">Shared files &amp; uploads</a>
-      <a href="#screens">Pages, popups &amp; screenshots</a>
-      <h4>Good to know</h4>
-      <a href="#privacy">Privacy &amp; safety</a>
-      <a href="#updates">Updates</a>
+      <a href="#automation">Clicks, forms & dragging</a>
+      <a href="#files">Shared files & uploads</a>
+      <a href="#screens">Pages, popups & screenshots</a>
+      <a href="#shortcuts">Keyboard & mouse</a>
+      <h4>Your data & safety</h4>
+      <a href="#privacy">Privacy & safety</a>
+      <a href="#data">What is stored on your PC</a>
+      <a href="#permissions">Permissions & approvals</a>
+      <h4>Help</h4>
       <a href="#trouble">Troubleshooting</a>
+      <a href="#faq">FAQ</a>
+      <a href="#uninstall">Uninstalling</a>
+      <a href="#accessibility">Accessibility</a>
+      <a href="#releases">Release notes</a>
+      <a href="#support">Support & feedback</a>
+      <a href="#license">License & third-party notices</a>
     </nav>
   </aside>
 
   <main class="docs-main" id="content">
+    <p id="docEmpty" class="doc-empty" hidden>Nothing here matches that search. Try a shorter word — or
+      <a href="#trouble">ask for help</a>.</p>
+
+    <p class="doc-meta">Last updated 8 December 2026 · press <b>/</b> or <b>Ctrl</b>+<b>K</b> to search</p>
+
+    <nav class="doc-toc" aria-label="On this page">
+      <b>On this page</b>
+      <ul>
+        <li><a href="#install" data-doc="install">Install the app</a></li>
+        <li><a href="#requirements" data-doc="requirements">System requirements</a></li>
+        <li><a href="#first-run" data-doc="first-run">Your first session</a></li>
+        <li><a href="#talking" data-doc="talking">Asking the agent</a></li>
+        <li><a href="#concepts" data-doc="concepts">How it works</a></li>
+        <li><a href="#harnesses" data-doc="harnesses">Agent harnesses</a></li>
+        <li><a href="#mcp" data-doc="mcp">The MCP servers</a></li>
+        <li><a href="#config" data-doc="config">Settings & configuration</a></li>
+        <li><a href="#saved-links" data-doc="saved-links">Saved links</a></li>
+        <li><a href="#automation" data-doc="automation">Clicks & forms</a></li>
+        <li><a href="#files" data-doc="files">Shared files</a></li>
+        <li><a href="#screens" data-doc="screens">Pages & screenshots</a></li>
+        <li><a href="#shortcuts" data-doc="shortcuts">Keyboard & mouse</a></li>
+        <li><a href="#privacy" data-doc="privacy">Privacy & safety</a></li>
+        <li><a href="#data" data-doc="data">Stored on your PC</a></li>
+        <li><a href="#permissions" data-doc="permissions">Permissions</a></li>
+        <li><a href="#trouble" data-doc="trouble">Troubleshooting</a></li>
+        <li><a href="#faq" data-doc="faq">FAQ</a></li>
+        <li><a href="#uninstall" data-doc="uninstall">Uninstalling</a></li>
+        <li><a href="#accessibility" data-doc="accessibility">Accessibility</a></li>
+        <li><a href="#releases" data-doc="releases">Release notes</a></li>
+        <li><a href="#support" data-doc="support">Support</a></li>
+        <li><a href="#license" data-doc="license">License</a></li>
+      </ul>
+    </nav>
+
     <article id="install" class="doc">
       <h2>Install the app</h2>
-      <p>Download <b>AgentBrowser-Setup-0.6.11.exe</b> from the home page and double-click it. No administrator rights are needed — the app installs only for your user.</p>
+      <p>Download the latest <b>AgentBrowser-Setup</b> installer from the home page and double-click it. No administrator rights are needed — the app installs only for your user.</p>
       <ul>
-        <li><b>Requirements:</b> Windows 10 or 11 (64-bit), roughly 60 MB of disk space.</li>
-        <li>The installer creates a desktop and Start-menu shortcut.</li>
+        <li><b>Requirements:</b> Windows 10 or 11 (64-bit), and roughly 130&nbsp;MB of disk space once installed (the download itself is 55&nbsp;MB).</li>
+        <li>The installer creates a desktop and Start-menu shortcut, and adds an entry to <i>Settings → Apps → Installed apps</i>.</li>
+        <li>Everything the agent needs in order to drive the browser is installed with it. You add the agent itself — see <a href="#harnesses">Agent harnesses</a>.</li>
         <li>Updates: the app checks for new versions and verifies them before installing — you approve every update.</li>
       </ul>
+      <div class="doc-note">
+        <b>Nothing is installed system-wide</b>
+        <p>The app writes only inside its own folder and your user profile. It never changes your registry beyond its own uninstall entry, never adds a service, and never touches your system PATH.</p>
+      </div>
+    </article>
+
+    <article id="requirements" class="doc">
+      <h2>System requirements</h2>
+      <dl class="doc-def">
+        <dt>Windows 10 or 11, 64-bit</dt>
+        <dd>The app is Windows-only for now. Both the agent panel and the page panel are native parts of the app, not a website.</dd>
+        <dt>Microsoft Edge WebView2 Runtime</dt>
+        <dd>The page panel is a real browser surface built on WebView2. It is already present on Windows 11 and on current Windows 10. If the app starts but the page panel stays blank, install the free <a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener">Evergreen WebView2 Runtime</a> from Microsoft.</dd>
+        <dt>About 130&nbsp;MB of disk space</dt>
+        <dd>That is the size once the app is installed; the installer you download is 55&nbsp;MB. Most of it is a private Python runtime that ships with the app so its desktop-perception tools work even if you have never installed Python. You do not need Python, Node or any other runtime on your machine.</dd>
+        <dt>An internet connection</dt>
+        <dd>Needed to reach the model provider your agent harness is configured to use. If you run a model locally instead, the app itself works offline.</dd>
+        <dt>A model provider account</dt>
+        <dd>Agent Browser has no account of its own. Your harness talks to whichever provider you configure — that is your account, your key and your bill.</dd>
+      </dl>
     </article>
 
     <article id="first-run" class="doc">
       <h2>Your first session</h2>
-      <p>Agent Browser has two panels: your <b>pages on the right</b>, and the <b>agent on the left</b>.</p>
+      <p>Agent Browser has two panels: your <b>pages on the right</b>, and the <b>agent on the left</b>. The left panel is a real terminal, so you are always in control of what runs.</p>
       <ol>
-        <li>Open the app. The left panel is the agent — wait a few seconds for it to start.</li>
+        <li>Open the app. The left panel is a shell, opened in the app folder. Nothing starts on its own.</li>
+        <li>Start your agent. Type <code>opencode-harness</code> to work in the app folder, or <code>opencode-harness C:\path\to\your\project</code> to work on a project. If your harness is missing, the app tells you exactly how to install it.</li>
         <li>Use the address bar or the New Tab shortcuts to go where you want.</li>
         <li>Sign in to sites exactly as you normally would — yourself, in your own session.</li>
         <li>Type what you want in the agent panel and watch it work in the page.</li>
       </ol>
-      <p>You can dock the agent panel to the bottom if you prefer a wide view.</p>
+      <p>You can dock the agent panel to the bottom if you prefer a wide view, and drag the divider between the panels to resize them.</p>
+      <div class="doc-note">
+        <b>The agent does not start by itself</b>
+        <p>This is deliberate: you choose which agent runs, in which folder, with which permissions. Nothing is launched until you ask for it.</p>
+      </div>
     </article>
 
     <article id="talking" class="doc">
@@ -72,6 +151,192 @@
         <li>“Fill the form with these details and stop before submitting.”</li>
       </ul>
       <p>The agent explains each step in one line as it works. It never publishes, submits, buys, or installs anything without your approval.</p>
+      <p>Short, concrete instructions work best. Saying <i>“click the blue button in the top right”</i> is better than <i>“do the thing I mentioned earlier”</i>, because the agent can see the page but not your head.</p>
+    </article>
+
+    <article id="concepts" class="doc">
+      <h2>How Agent Browser works</h2>
+      <p>Three separate pieces do the work. Keeping them apart is what lets you swap one without breaking the others.</p>
+      <dl class="doc-def">
+        <dt>The app — Agent Browser</dt>
+        <dd>The window you see: a browser panel, a terminal panel, and a set of <b>MCP servers</b> that expose the browser as tools. The app never talks to a model. It only performs actions and reports what happened.</dd>
+        <dt>The agent harness</dt>
+        <dd>The runtime that turns a model into an operating agent. It holds the conversation, decides which tool to call, and applies your approval rules. <a href="#harnesses">Agent harnesses</a> explains this in full.</dd>
+        <dt>The model</dt>
+        <dd>The AI that actually reads the page and decides what to do. It runs at the provider your harness is configured to use — or locally, on your own machine.</dd>
+      </dl>
+      <p>When you send a request, the flow is:</p>
+      <ol>
+        <li>Your harness sends the request, and what it has read so far, to the model.</li>
+        <li>The model replies with a tool call, such as “click element 12”.</li>
+        <li>The harness asks Agent Browser's MCP server to carry that out.</li>
+        <li>The app acts on the page and reports back what changed.</li>
+        <li>That result goes back to the model, which decides the next step — and the loop continues until the task is done.</li>
+      </ol>
+      <div class="doc-note">
+        <b>Why this split matters to you</b>
+        <p>Because browser control is a standard MCP server, you are not locked into one agent. The same tools work with OpenCode, Claude Code, Gemini CLI, or anything else that speaks MCP.</p>
+      </div>
+    </article>
+
+    <article id="harnesses" class="doc">
+      <h2>Agent harnesses</h2>
+      <p>An <b>agent harness</b> is the runtime that turns a language model into an operating agent: it assembles the context, exposes the tools, drives the agent loop, applies the permission and approval rules, and maintains the session state. Microsoft describes it as <i>“the software layer that runs an agent session… connecting the model to context and tools, coordinating the agent loop, and maintaining session state.”</i></p>
+      <p>It is worth being precise about what a harness is <i>not</i>:</p>
+      <ul>
+        <li><b>Not the model.</b> The model only reasons and produces text. It cannot click anything on its own.</li>
+        <li><b>Not the provider.</b> Your account, API key and billing live with the provider, not with the harness.</li>
+        <li><b>Not MCP.</b> MCP is the protocol for connecting tools and data. A harness may speak it — most do — but it is a separate thing.</li>
+        <li><b>Not your editor.</b> An editor or IDE is a host surface that may run one harness or several.</li>
+      </ul>
+
+      <h3>What Agent Browser ships — and what it does not</h3>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>Piece</th><th>Shipped with the app?</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Browser control</td><td>Yes</td><td>The <code>agent-browser</code> MCP server <i>is</i> the app. It is always available and always in step with what you see.</td></tr>
+            <tr><td>Desktop perception</td><td>Yes</td><td>The <code>visual-observer</code> MCP server ships with a private Python runtime and its dependencies, so it works with nothing else installed.</td></tr>
+            <tr><td>Local model runtime</td><td>Yes</td><td>The llama.cpp runtime is included; you supply the model file yourself.</td></tr>
+            <tr><td>The agent harness</td><td>No</td><td>OpenCode is the harness this app is built and tested against, but it is not bundled. You install the harness you want to use, and the app works with it.</td></tr>
+            <tr><td>LLM model weights</td><td>No</td><td>Models are large and the best ones are served remotely. You use a provider, or a local model you already have.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Using OpenCode, the harness this app targets</h3>
+      <p>OpenCode is a terminal-first agent that speaks MCP. Install it once:</p>
+      <ul>
+        <li><code>npm install -g opencode-ai</code></li>
+        <li>Or grab a standalone build for Windows from <a href="https://opencode.ai/docs/" target="_blank" rel="noopener">opencode.ai/docs</a>.</li>
+      </ul>
+      <p>Then, in the app's terminal panel, run <code>opencode-harness C:\path\to\your\project</code>. That wrapper starts OpenCode with Agent Browser's configuration and points it at your project. Agent Browser also registers its two MCP servers with OpenCode's global configuration, so they are available from any folder.</p>
+
+      <h3>The harnesses you can use</h3>
+      <p>Any harness that speaks MCP can drive this browser. Here is what is available today, checked against each project's own documentation on 8&nbsp;December&nbsp;2026.</p>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>Harness</th><th>Form</th><th>MCP support</th><th>Project</th></tr></thead>
+          <tbody>
+            <tr><td>OpenCode</td><td>Terminal CLI, desktop, web</td><td>Yes — stdio and Streamable HTTP</td><td><a href="https://opencode.ai/docs/" target="_blank" rel="noopener">opencode.ai</a></td></tr>
+            <tr><td>Claude Code</td><td>Terminal CLI, IDE extension, desktop, web</td><td>Yes — stdio, HTTP, SSE, WebSocket</td><td><a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">code.claude.com</a></td></tr>
+            <tr><td>Gemini CLI</td><td>Terminal CLI</td><td>Yes — stdio, SSE, Streamable HTTP</td><td><a href="https://geminicli.com/docs/tools/mcp-server/" target="_blank" rel="noopener">geminicli.com</a></td></tr>
+            <tr><td>Codex CLI</td><td>Terminal CLI, IDE extension, desktop, cloud</td><td>Yes — stdio and Streamable HTTP</td><td><a href="https://developers.openai.com/codex/extend/mcp" target="_blank" rel="noopener">developers.openai.com</a></td></tr>
+            <tr><td>Aider</td><td>Terminal CLI (plus a browser GUI)</td><td>No MCP client found in its options reference</td><td><a href="https://aider.chat/docs/" target="_blank" rel="noopener">aider.chat</a></td></tr>
+            <tr><td>Continue</td><td>IDE extension and CLI</td><td>Yes — stdio, SSE, Streamable HTTP</td><td><a href="https://docs.continue.dev/customize/deep-dives/mcp" target="_blank" rel="noopener">docs.continue.dev</a></td></tr>
+            <tr><td>Cline</td><td>IDE extension, CLI, desktop, cloud</td><td>Yes — stdio and Streamable HTTP</td><td><a href="https://docs.cline.bot/mcp/mcp-overview" target="_blank" rel="noopener">docs.cline.bot</a></td></tr>
+            <tr><td>Roo Code</td><td>VS Code extension</td><td>Yes — stdio, Streamable HTTP, SSE</td><td><a href="https://docs.roocode.com/features/mcp/using-mcp-in-roo" target="_blank" rel="noopener">docs.roocode.com</a></td></tr>
+            <tr><td>Goose</td><td>Terminal CLI and desktop</td><td>Yes — its extensions are MCP servers</td><td><a href="https://goose-docs.ai/docs/getting-started/using-extensions/" target="_blank" rel="noopener">goose-docs.ai</a></td></tr>
+            <tr><td>OpenHands</td><td>Web app, SDK and CLI</td><td>Yes — stdio, SSE, Streamable HTTP</td><td><a href="https://docs.openhands.dev/overview/model-context-protocol" target="_blank" rel="noopener">docs.openhands.dev</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="doc-meta">Aider's MCP support was not confirmed by the project; no MCP option appears in its options reference. Everything else is from the linked project documentation.</p>
+
+      <h3>Using a different harness</h3>
+      <p>Point your harness at Agent Browser's MCP server directly. It is an ordinary MCP server over stdio:</p>
+      <ul>
+        <li><b>Command:</b> <code><install folder>\target\release\agent-browser.exe</code></li>
+        <li><b>Arguments:</b> <code>mcp</code></li>
+        <li><b>Working directory:</b> the install folder</li>
+      </ul>
+      <p>The desktop-perception tools are a second MCP server, running on the bundled Python:</p>
+      <ul>
+        <li><b>Command:</b> <code><install folder>\runtime\python\python.exe</code></li>
+        <li><b>Arguments:</b> <code><install folder>\visual-observer\mcp_server.py</code></li>
+      </ul>
+    </article>
+
+    <article id="mcp" class="doc">
+      <h2>The MCP servers</h2>
+      <p>MCP — the Model Context Protocol — is the standard way for an agent to be given tools. Agent Browser runs two servers, and they are the only things that can actually touch your browser.</p>
+
+      <h3><code>agent-browser</code> — 47 tools</h3>
+      <p>This server <i>is</i> the app. It acts on the page you are looking at and reports back exactly what changed.</p>
+      <ul>
+        <li><b>Reading:</b> <code>browser_page_text</code>, <code>browser_page_elements</code>, <code>browser_page_state</code>, <code>browser_layout</code>, <code>browser_get_viewport</code>.</li>
+        <li><b>Acting:</b> <code>browser_click</code>, <code>browser_click_id</code>, <code>browser_type</code>, <code>browser_type_id</code>, <code>browser_fill</code>, <code>browser_key</code>, <code>browser_hover</code>, <code>browser_move</code>, <code>browser_focus</code>, <code>browser_drag</code>, <code>browser_drag_id</code>.</li>
+        <li><b>Scrolling:</b> <code>browser_scroll</code>, <code>browser_scroll_dom</code>, <code>browser_scroll_into_view</code>, <code>browser_scroll_to</code>.</li>
+        <li><b>Navigating:</b> <code>browser_navigate</code>, <code>browser_search</code>, <code>browser_back</code>, <code>browser_forward</code>, <code>browser_reload</code>, <code>browser_new_tab</code>, <code>browser_list_tabs</code>, <code>browser_focus_tab</code>, <code>browser_close_tab</code>, <code>browser_act</code>.</li>
+        <li><b>Seeing:</b> <code>browser_screenshot</code> — a last resort, for canvas, video and layout problems.</li>
+        <li><b>Your files:</b> <code>browser_shared_list</code>, <code>browser_shared_read</code>, <code>browser_shared_write</code>, <code>browser_shared_dir</code>, <code>browser_files</code>.</li>
+        <li><b>Your accounts:</b> <code>browser_saved_links</code>, <code>browser_open_saved</code> — read-only, and never able to read a credential.</li>
+        <li><b>The harness:</b> <code>browser_help</code>, <code>browser_policy</code>, <code>browser_dock</code>, <code>browser_model_load</code>, <code>browser_model_status</code>, <code>browser_model_use</code>, <code>browser_model_stop</code>, <code>browser_download</code>, <code>browser_save_image</code>.</li>
+      </ul>
+      <p>Navigation opens a <b>new tab</b> by default, so the page you are reading is never taken away from you. The agent switches tabs only when you ask it to.</p>
+
+      <h3><code>visual-observer</code> — 18 tools</h3>
+      <p>A separate, read-only service that can see the desktop around the app: window titles, UI Automation elements, and a safe snapshot of the active tab's text. It never clicks or types — it only reports.</p>
+      <ul>
+        <li><code>observer_get_current_state</code>, <code>observer_get_observer_status</code>, <code>observer_get_consent_status</code>, <code>observer_get_recent_events</code>, <code>observer_search_history</code>.</li>
+        <li><code>observer_get_actionable_elements</code>, <code>observer_get_element_location</code>, <code>observer_plan_action</code>, <code>observer_get_visual_regions</code>.</li>
+        <li><code>observer_mark_action_baseline</code>, <code>observer_verify_action</code> — confirm that an action really changed the screen.</li>
+        <li><code>observer_get_page_text</code>, <code>observer_get_inputs</code>, <code>observer_subscribe_event</code>, <code>observer_unsubscribe_event</code>, <code>observer_wait_for_event</code>, <code>observer_pause</code>, <code>observer_resume</code>.</li>
+      </ul>
+      <p>It ships with its own Python runtime, so it is ready to run on a machine that has never had Python installed.</p>
+
+      <h3>Adding your own MCP server</h3>
+      <p>Your harness reads its server list from its own configuration file. For OpenCode, that is <code>opencode.json</code> or <code>opencode.jsonc</code> in your project folder, or <code>.opencode\opencode.jsonc</code> inside it:</p>
+      <ul>
+        <li><b>Project:</b> <code>opencode.json(c)</code> or <code>.opencode\opencode.json(c)</code></li>
+        <li><b>Global (all projects):</b> <code>%USERPROFILE%\.config\opencode\opencode.json</code></li>
+      </ul>
+      <pre><code>{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "my-tools": {
+        "type": "local",
+        "command": ["node", "C:/tools/my-server.js"],
+        "enabled": true
+      }
+    }
+  }
+}</code></pre>
+      <p>Restart the agent session afterwards. Inside OpenCode, <code>/mcps</code> lists the servers and shows whether each one connected; <code>opencode mcp list</code> does the same from a shell.</p>
+    </article>
+
+    <article id="config" class="doc">
+      <h2>Settings & configuration</h2>
+
+      <h3>Inside the app</h3>
+      <ul>
+        <li><b>Settings</b> — your saved links. See <a href="#saved-links">Saved links</a>.</li>
+        <li><b>+ Model</b> — point the agent at a local model file you already have. See below.</li>
+        <li><b>Files</b> — the shared folder drawer. See <a href="#files">Shared files</a>.</li>
+        <li><b>Dock</b> — move the agent panel to the left or the bottom.</li>
+      </ul>
+      <p>A local model is a <code>.gguf</code> file. Drop it in the panel and the app serves it over loopback with the bundled llama.cpp runtime — it never leaves your machine. Your harness can switch to it and back again, and it inherits whichever provider you had configured.</p>
+
+      <h3>The policy file</h3>
+      <p><code>agent-policy.json</code> sits next to the app's executable, in <code><install folder>\target\release\</code>. It is yours to edit; the agent re-reads it without a restart.</p>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>Setting</th><th>Default</th><th>What it controls</th></tr></thead>
+          <tbody>
+            <tr><td>allow_password_entry</td><td>false</td><td>The master switch for typing into password fields. Off, and the agent refuses password fields entirely.</td></tr>
+            <tr><td>allow_outside_viewport</td><td>true</td><td>Lets the agent reach desktop coordinates outside the page. The app's own terminal chrome is always excluded, whatever this is set to.</td></tr>
+            <tr><td>allow_new_tabs</td><td>true</td><td>Whether the agent may open new tabs by itself.</td></tr>
+            <tr><td>allow_url_navigation</td><td>true</td><td>Whether the agent may navigate to URLs by itself.</td></tr>
+            <tr><td>allow_close_last_tab</td><td>true</td><td>Whether the agent may close the final tab.</td></tr>
+            <tr><td>fresh_layout_actions</td><td>true</td><td>Re-scan the page when a cached element ID turns out to be stale.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="doc-note warn">
+        <b>Changing these is your call, not the app's</b>
+        <p>The file is deliberately readable and editable so you can tighten or loosen what the agent may do. The agent can read the policy, but it cannot rewrite it.</p>
+      </div>
+
+      <h3>The configuration files</h3>
+      <p>The app folder holds several OpenCode profiles. <code>opencode.jsonc</code> is the default: it uses the model and provider already configured in your OpenCode settings, and registers both MCP servers.</p>
+      <ul>
+        <li><code>opencode.jsonc</code> — the default profile.</li>
+        <li><code>opencode.cloud.jsonc</code> — an example NVIDIA-hosted profile, for people who want one explicitly.</li>
+        <li><code>opencode.local.jsonc</code> — an example profile for a fully local model.</li>
+        <li><code>.opencode\opencode.jsonc</code> — the same configuration in the form OpenCode looks for inside a project.</li>
+      </ul>
+      <p>When the app starts, it rewrites the paths inside these files so they point at the installed copy rather than a source checkout. That is why they can look different after an update.</p>
     </article>
 
     <article id="saved-links" class="doc">
@@ -82,22 +347,29 @@
         <li>Any new agent session can find “my Facebook page” instantly — no re-explaining.</li>
         <li>Links are stored only on this PC, in your user profile, and contain links only — never passwords.</li>
       </ul>
+      <p>The agent can read the list of saved links and open them, but it cannot add or change them. Only you can do that, from the Settings panel.</p>
     </article>
 
     <article id="automation" class="doc">
-      <h2>Clicks, forms &amp; dragging</h2>
+      <h2>Clicks, forms & dragging</h2>
       <p>The agent clicks elements directly — exact and reliable — and confirms that each click actually changed the page. Forms are filled with proper keystrokes, so sites react normally.</p>
       <p>Dragging is fully supported: reorderable lists, sliders, and canvas apps. For tricky controls the agent uses a real mouse drag; for sliders and canvases it uses precise in-page drags without moving your cursor.</p>
+      <p>You always get the last word on a form. The agent will fill a form and wait rather than submit it unless you told it to go ahead.</p>
     </article>
 
     <article id="files" class="doc">
-      <h2>Shared files &amp; uploads</h2>
+      <h2>Shared files & uploads</h2>
       <p>Press <b>Files</b> in the panel header to open the shared folder drawer. Drag files in — the agent can use them. The agent can also save drafts, reports, and downloads there for you.</p>
-      <p>This is the hand-off point between your computer and the agent: files go in and out through one folder you control.</p>
+      <p>This is the hand-off point between your computer and the agent: files go in and out through one folder you control, at <code>%USERPROFILE%\Agent Browser\shared</code>.</p>
+      <ul>
+        <li>Text files up to 2&nbsp;MB can be dropped straight into the drawer, or previewed in the app without opening another program.</li>
+        <li>The agent is confined to that folder: absolute paths and <code>..</code> are refused.</li>
+        <li>Never store credentials there — the folder is a workspace, not a vault.</li>
+      </ul>
     </article>
 
     <article id="screens" class="doc">
-      <h2>Pages, popups &amp; screenshots</h2>
+      <h2>Pages, popups & screenshots</h2>
       <p>The agent reads pages as structured text — fast and cheap. Popups inside the page (dialogs, cookie screens, dropdowns) are readable like any other content.</p>
       <ul>
         <li>Screenshots are a last resort, and default to a small, fast capture of just the needed element.</li>
@@ -105,35 +377,194 @@
       </ul>
     </article>
 
+    <article id="shortcuts" class="doc">
+      <h2>Keyboard & mouse</h2>
+      <p>Agent Browser adds no keyboard shortcuts of its own. Both panels are real surfaces, so the keys you already know work normally.</p>
+      <ul>
+        <li><b>Agent panel (a real terminal):</b> <span class="doc-kbd">Ctrl</span>+<span class="doc-kbd">C</span> interrupts the running command, <span class="doc-kbd">Ctrl</span>+<span class="doc-kbd">V</span> pastes, <span class="doc-kbd">Ctrl</span>+<span class="doc-kbd">L</span> clears the screen, and the arrow keys, <span class="doc-kbd">Tab</span> and <span class="doc-kbd">Enter</span> behave as they do in any shell.</li>
+        <li><b>Page panel (a real browser):</b> <span class="doc-kbd">Ctrl</span>+<span class="doc-kbd">L</span> focuses the address bar, <span class="doc-kbd">F5</span> reloads, <span class="doc-kbd">Ctrl</span>+<span class="doc-kbd">F</span> finds on the page, <span class="doc-kbd">Ctrl</span>+<span class="doc-kbd">T</span> opens a tab and <span class="doc-kbd">Ctrl</span>+<span class="doc-kbd">W</span> closes one.</li>
+        <li><b>Mouse:</b> drag the 8&nbsp;px divider between the panels to resize them. The agent uses a cyan ring to show where it is acting.</li>
+      </ul>
+      <p>The agent can also press keys on your behalf, including chords such as <span class="doc-kbd">Ctrl</span>+<span class="doc-kbd">C</span> and <span class="doc-kbd">Shift</span>+<span class="doc-kbd">Tab</span>.</p>
+    </article>
+
     <article id="privacy" class="doc">
-      <h2>Privacy &amp; safety</h2>
+      <h2>Privacy & safety</h2>
       <ul>
         <li><b>Local-first:</b> pages, files, and actions stay on your PC.</li>
         <li><b>Passwords are untouchable:</b> the agent can never read or type them — the one hard rule.</li>
         <li><b>You approve the big things:</b> publishing, submitting, buying, and updates always need your go-ahead.</li>
         <li><b>Full action log:</b> every agent action is recorded locally so you can audit what happened.</li>
+        <li><b>No analytics:</b> the app contains no telemetry of any kind. Nothing is reported to us.</li>
       </ul>
+      <div class="doc-note">
+        <b>What does leave your PC</b>
+        <p>The page content your agent reads, and your instructions, are sent to the model provider your harness is configured to use. That is the one part of the flow that is not local, and it is governed by that provider's terms. If you want everything to stay on your machine, run a local model — see <a href="#config">Settings & configuration</a>.</p>
+      </div>
     </article>
 
-    <article id="updates" class="doc">
-      <h2>Updates</h2>
-      <p>The app checks for new versions from the terminal header (“Check for updates”). New installers are verified before they run, and installing is always your choice.</p>
-      <p>Tip: restart the app after an update so the agent panel picks up the new tools.</p>
+    <article id="data" class="doc">
+      <h2>What is stored on your PC</h2>
+      <p>Everything the app keeps, and where it lives. Nothing here is uploaded by the app itself.</p>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>What</th><th>Where</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Browser profile</td><td><code><install folder>\data\webview</code></td><td>Your cookies and signed-in sessions. Deleting it signs you out of everything.</td></tr>
+            <tr><td>Downloads</td><td><code><install folder>\downloads</code></td><td>Files the agent saved from the web.</td></tr>
+            <tr><td>Action log</td><td><code><install folder>\logs\actions.jsonl</code></td><td>Every action the agent took, for auditing.</td></tr>
+            <tr><td>Terminal log</td><td><code><install folder>\logs\terminal-actions.jsonl</code></td><td>Terminal-level actions.</td></tr>
+            <tr><td>Update state</td><td><code><install folder>\data\update-state.json</code></td><td>Which versions you chose to skip.</td></tr>
+            <tr><td>Local model state</td><td><code><install folder>\local-model.json</code></td><td>Which local model is selected.</td></tr>
+            <tr><td>Saved links</td><td><code>%USERPROFILE%\Agent Browser\saved-links.json</code></td><td>Your accounts' links. Never passwords.</td></tr>
+            <tr><td>Shared files</td><td><code>%USERPROFILE%\Agent Browser\shared</code></td><td>The hand-off folder between you and the agent.</td></tr>
+            <tr><td>Agent configuration</td><td><code>%USERPROFILE%\.config\opencode\opencode.json</code></td><td>Written by the app so the MCP servers are registered for every project. It also holds your own harness settings.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article id="permissions" class="doc">
+      <h2>Permissions & approvals</h2>
+      <p>The agent works inside a page you can see, and it asks before it does anything you would want to be asked about.</p>
+      <ul>
+        <li><b>Never, without exception:</b> reading or typing a password, reading a stored credential, or storing one in the shared folder.</li>
+        <li><b>Only with your approval:</b> publishing a post, sending a message, submitting a purchase, and installing updates.</li>
+        <li><b>Your call, in the policy file:</b> whether the agent may open tabs, navigate by itself, or reach outside the page area.</li>
+        <li><b>Always recorded:</b> every action is written to the local action log, so you can read back exactly what the agent did.</li>
+      </ul>
+      <p>You can review that log at any time — it is a plain text file in the app's <code>logs</code> folder.</p>
     </article>
 
     <article id="trouble" class="doc">
       <h2>Troubleshooting</h2>
       <ul>
+        <li><b>“OpenCode was not found on your PATH”:</b> the agent harness is not installed. Install it with <code>npm install -g opencode-ai</code>, then run <code>opencode-harness</code> again. See <a href="#harnesses">Agent harnesses</a>.</li>
         <li><b>The agent's browser tools are missing:</b> restart the app (and the agent session) after an update — tools load at session start.</li>
+        <li><b>The page panel is blank:</b> the Microsoft Edge WebView2 Runtime is missing or out of date. Install the free Evergreen runtime from Microsoft — see <a href="#requirements">System requirements</a>.</li>
+        <li><b>The desktop tools do not answer:</b> the desktop-perception service starts with the app; if it was stopped, restart the app and start a new agent session.</li>
         <li><b>Taskbar shows a generic icon:</b> fixed in 0.6.11; if Windows still caches it, pin the app or sign out/in once.</li>
         <li><b>The agent says “layout is stale”:</b> the page changed — it will refresh its view automatically; nothing for you to do.</li>
         <li><b>A page can't be read as text:</b> canvas/video content has no text — the agent captures just that region instead of the whole screen.</li>
+        <li><b>The agent types into the terminal instead of the page:</b> click once on the page panel to give it focus, then ask again.</li>
       </ul>
     </article>
 
-    <p class="doc-foot">Missing something? Every release adds what users ask for most — tell the agent in the panel, or file an issue on GitHub.</p>
+    <article id="faq" class="doc">
+      <h2>FAQ</h2>
+      <dl class="doc-def">
+        <dt>Do I need an Agent Browser account?</dt>
+        <dd>No. There is no account, no sign-up and no subscription. You bring your own model provider account, or a local model.</dd>
+        <dt>Do I need Python, Node or any other runtime installed?</dt>
+        <dd>No. The app ships its own private Python runtime for the desktop-perception tools. The only thing you install separately is your agent harness.</dd>
+        <dt>Which model does it use?</dt>
+        <dd>Whichever one your agent harness is configured to use. The default profile inherits your existing OpenCode model and provider settings.</dd>
+        <dt>Can I use a model that runs entirely on my machine?</dt>
+        <dd>Yes. Use the <b>+ Model</b> button and point it at a <code>.gguf</code> file. The app serves it over loopback with the bundled llama.cpp runtime, and nothing leaves your machine.</dd>
+        <dt>Does it work on macOS or Linux?</dt>
+        <dd>Not yet. Agent Browser is Windows-only, because it is built on Windows WebView2 and ConPTY.</dd>
+        <dt>Can the agent log in to a site for me?</dt>
+        <dd>No. Password fields are refused outright — that is the one hard rule. You sign in yourself, in your own session.</dd>
+        <dt>Can I use sites I am not logged in to?</dt>
+        <dd>Yes. Anything public works exactly the same way.</dd>
+        <dt>Can the agent install software or change my machine?</dt>
+        <dd>No. It acts inside the page panel and, with your approval, at desktop coordinates outside it. It cannot install programs, and updating the app is always your decision.</dd>
+        <dt>Is anything sent to Agent Browser's author?</dt>
+        <dd>No. The app has no telemetry, no analytics and no account system.</dd>
+        <dt>Can I use it with an agent other than OpenCode?</dt>
+        <dd>Yes — anything that speaks MCP. See <a href="#harnesses">Agent harnesses</a> for the details and the list of harnesses.</dd>
+        <dt>Does the agent remember things between sessions?</dt>
+        <dd>Only what you gave it to remember: your saved links, your shared files, and whatever your harness itself keeps in its own session store.</dd>
+      </dl>
+    </article>
+
+    <article id="uninstall" class="doc">
+      <h2>Uninstalling</h2>
+      <ol>
+        <li>Close Agent Browser.</li>
+        <li>Open <b>Settings → Apps → Installed apps</b>, choose <b>Agent Browser</b>, and select <b>Uninstall</b>. You can also run <code>uninstall.exe</code> in the install folder.</li>
+        <li>Delete the desktop and Start-menu shortcuts if they are left behind.</li>
+      </ol>
+      <p>The uninstaller removes the whole install folder, including the bundled runtime and your browser profile inside it — so you are signed out of every site the next time you install.</p>
+      <p>Two things are left behind on purpose, because they are yours rather than the app's:</p>
+      <ul>
+        <li><code>%USERPROFILE%\Agent Browser\shared</code> — your shared files.</li>
+        <li><code>%USERPROFILE%\Agent Browser\saved-links.json</code> — your saved links.</li>
+      </ul>
+      <p>Delete either one whenever you like. The app also adds its two MCP servers to <code>%USERPROFILE%\.config\opencode\opencode.json</code>; remove those two entries by hand if you want a clean slate.</p>
+    </article>
+
+    <article id="accessibility" class="doc">
+      <h2>Accessibility</h2>
+      <p>Agent Browser is built from two real surfaces rather than a drawn interface, which is what keeps it usable with assistive technology.</p>
+      <ul>
+        <li><b>The page panel</b> is a real browser surface, so screen readers, magnification and browser accessibility settings work as they do anywhere else.</li>
+        <li><b>The agent panel</b> is a real terminal, so it is fully keyboard-operable and readable by screen readers.</li>
+        <li><b>The agent reads pages as text</b>, not as pictures, so what it sees can be described, logged and read aloud.</li>
+        <li><b>Keyboard</b> can reach the app's own buttons through the normal tab order. See <a href="#shortcuts">Keyboard & mouse</a>.</li>
+      </ul>
+      <div class="doc-note warn">
+        <b>Known limitation</b>
+        <p>The agent identifies elements by their position and by an internal ID. Controls that only exist for a screen reader — a live region with no visible counterpart, for instance — may be described poorly.</p>
+      </div>
+      <p>This site aims to meet WCAG 2.1 AA. The desktop app has not yet been formally audited; if you hit a barrier, please <a href="#support">tell us</a>.</p>
+    </article>
+
+    <article id="releases" class="doc">
+      <h2>Release notes</h2>
+      <p>The app updates itself only when you approve it, so you always know which version you are on.</p>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>Version</th><th>What changed</th></tr></thead>
+          <tbody>
+            <tr><td>0.7.0</td><td>The installer now ships the desktop-perception MCP server with its own private Python runtime, so it works on a machine with no Python installed — the download is bigger (55&nbsp;MB, installing to about 130&nbsp;MB on disk) but there is nothing else to install. The <b>+ Terminal</b> button no longer loses keyboard focus when you click it.</td></tr>
+            <tr><td>0.6.11</td><td>Modern in-app update dialog, and multiple terminals side by side with a hideable panel.</td></tr>
+            <tr><td>0.6.10</td><td>Open your saved account links directly, and download web files into the app.</td></tr>
+            <tr><td>0.6.6</td><td>Fixed the installer when the install folder path contains spaces.</td></tr>
+            <tr><td>0.6.5</td><td>Desktop-perception tools ship with the app and inherit your configured model.</td></tr>
+            <tr><td>0.6.4</td><td>Agent navigation opens a new tab by default, so the page you are reading stays put.</td></tr>
+            <tr><td>0.6.3</td><td>macOS-style icon set and app-tinted shortcuts.</td></tr>
+            <tr><td>0.6.2</td><td>Dark, macOS-inspired interface redesign.</td></tr>
+            <tr><td>0.6.1</td><td>Default to filling fields directly, and observe multiple desktop windows at once.</td></tr>
+            <tr><td>0.6.0</td><td>Faster desktop perception, and reliable filling of editable fields.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article id="support" class="doc">
+      <h2>Support & feedback</h2>
+      <ul>
+        <li><b>Report a problem:</b> open an issue at <a href="https://github.com/Shuash11/agent-browser/issues" target="_blank" rel="noopener">github.com/Shuash11/agent-browser/issues</a>. Include your Windows version and the app version from <b>Settings → Apps</b>.</li>
+        <li><b>Ask in the app:</b> the agent panel is a full terminal, so you can pull up logs, check the action log, and reproduce a problem in place.</li>
+        <li><b>Read the logs yourself:</b> the action log and the terminal log are plain text files in the app's <code>logs</code> folder. They are usually the fastest way to see what an agent actually did.</li>
+        <li><b>Support the project:</b> the app is MIT-licensed and free. If it earns its keep, you can <a href="donate.html">buy the author a coffee</a>.</li>
+      </ul>
+    </article>
+
+    <article id="license" class="doc">
+      <h2>License & third-party notices</h2>
+      <p><b>Agent Browser</b> is released under the MIT License, © 2026 Shuash11. You can read the full text in the <code>LICENSE</code> file in the install folder, or at <a href="https://github.com/Shuash11/agent-browser" target="_blank" rel="noopener">github.com/Shuash11/agent-browser</a>.</p>
+      <p>The app bundles some third-party code. Every bundled artifact is pinned to an exact version and its licence is listed in <code>THIRD-PARTY-NOTICES.md</code> in the install folder:</p>
+      <ul>
+        <li><b>CPython</b> (the private Python runtime) — PSF licence.</li>
+        <li><b>numpy</b> — BSD 3-Clause. <b>Pillow</b> — MIT-CMU.</li>
+        <li><b>pywin32</b> — PSF licence. <b>uiautomation</b> and <b>comtypes</b> — MIT.</li>
+        <li><b>xterm.js</b> and its add-on — MIT.</li>
+        <li><b>The Visual Observer</b>, the app's own desktop-perception component.</li>
+      </ul>
+      <p>Your model provider has its own terms, which apply to the requests the agent sends it. Your downloaded sites have their own terms too — using Agent Browser does not change them.</p>
+    </article>
+
+    <p class="doc-foot">Missing something? Every release adds what users ask for most — tell the agent in the panel, or
+      <a href="https://github.com/Shuash11/agent-browser/issues" target="_blank" rel="noopener">file an issue on GitHub</a>.</p>
   </main>
 </div>
+
+<footer class="footer">
+  <span>AGENT-BROWSER · LOCAL-FIRST · WINDOWS</span>
+  <span><a href="index.html">HOME</a> · <a href="docs.html">DOCS</a> · <a href="donate.html">DONATE</a></span>
+</footer>
 
 <script src="site.js"></script>
 </body>
