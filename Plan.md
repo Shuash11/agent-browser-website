@@ -106,8 +106,37 @@ exactly. The page shows `55 MB` and the first twelve hex digits of that digest.
 
 | Task | Specialist | Mode | Session ID | Scope | State | Result | Integration |
 |---|---|---|---|---|---|---|---|
-| App 0.7.0 release | release-manager | Background | `ses_da9a391a3ffe90s3KKkoKrUsdH` | agent-browser repo: commit, merge `origin/main`, bump to 0.7.0, push, tag, monitor CI | Running | Pending | — |
-| Website 0.7.0 release | release-manager | Foreground (same session) | `ses_da9a391a3ffe90s3KKkoKrUsdH` | website repo: commit and push the updated site | Pending | — | — |
+| App 0.7.0 release | release-manager | Background | `ses_da9a391a3ffe90s3KKkoKrUsdH` | agent-browser repo: commit, merge `origin/main`, bump to 0.7.0, push, tag, monitor CI | Done | Released | `v0.7.0` → `3f5e521`; CI and Release runs both **success** |
+| Website 0.7.0 release | release-manager | Foreground (same session) | `ses_da9a391a3ffe90s3KKkoKrUsdH` | website repo: commit and push the updated site | Done | Deployed | commits `766e8f2`, `b1aafce`; deployment `dpl_86hkgA3nkn5jxto3t1dAJS6KqaMo`, **Ready** |
+| App 0.7.1 release | release-manager | Background | `ses_da9a391a3ffe90s3KKkoKrUsdH` | agent-browser repo: bump to 0.7.1, push `main`, tag, monitor CI | Running | Pending | — |
+| Website 0.7.1 update | release-manager | Foreground (same session) | `ses_da9a391a3ffe90s3KKkoKrUsdH` | website repo: correct the icon claim, add the 0.7.1 notes, update the download button | Pending | — | — |
+
+### Verification of the published 0.7.0 installer (Lead, independent of the release manager)
+
+The release manager reported the published asset; the Lead downloaded that exact binary and **installed it for
+real** into a throwaway directory with a silent NSIS install, then verified the installed tree
+(`ab-pkg/smoke-published-install.py`): **18/18 passed**.
+
+- the installer runs and exits cleanly, and lays down 127.6 MB
+- the app executable, the private Python runtime, the Visual Observer server and the llama.cpp archive are all
+  present, and the llama archive matches its recorded SHA-256
+- the app starts from the install directory and stays running
+- the observer service runs on the **bundled** interpreter and answers on its port (HTTP 401 = up and enforcing
+  its token)
+- the observer MCP server lists 18 tools and reaches the live service (`observer_status: monitoring`)
+- the installed `opencode.jsonc` points at the bundled interpreter and is still valid JSON
+- the browser MCP server answers `initialize`
+- the user's global OpenCode config and the registry keys the installer writes are restored afterwards
+
+### Correction: the taskbar-icon claim was wrong
+
+The docs said the generic taskbar icon was *"fixed in 0.6.11"*. That was **false** — the icon fix was not in
+0.6.11, not in 0.7.0, and existed on no branch at all. It was unreleased work sitting in a different worktree
+of the same repository, and it is now released as **0.7.1**.
+
+The Lead proved the fix with a capture of the real running window: the fixed build shows the app's blue-ring
+icon in the title bar, and a binary built from `origin/main` shows a generic green/white placeholder in the
+same place. The docs now say **0.7.1**.
 
 ### Known limitation
 
@@ -186,8 +215,11 @@ one browser-driven harness, so delegation would not have added value.
 
 ### Known limitations / not done
 
-- **No commit, push or deploy.** The user did not authorize release work. The live site
-  (`https://agent-browser-website-de-vj-oash.vercel.app`) still serves the previous content.
-- The homepage still advertises the shipped **0.6.11 / 28 MB** download, which describes the currently published
-  installer rather than the unreleased build; the docs page states the next installer's ~130 MB.
+- ~~**No commit, push or deploy.**~~ **Superseded:** the user authorized a bump and push, and the website was
+  committed (`766e8f2`, `b1aafce`), pushed and deployed by the release manager. The deployment
+  `dpl_86hkgA3nkn5jxto3t1dAJS6KqaMo` reached **Ready**, and the live `index.html` was verified to contain
+  `v0.7.0`, the new filename, `55 MB`, the checksum prefix `7D3F34283175` and the GitHub release download URL,
+  byte-identical to the committed blob. The stale `downloads/AgentBrowser-Setup-0.6.11.exe` now returns 404.
+- ~~The homepage still advertises the shipped **0.6.11 / 28 MB** download.~~ **Superseded:** the homepage
+  advertises the published 0.7.0 asset — 55 MB, with the checksum taken from the published bytes.
 - The docs "Last updated" stamp is a literal date (8 December 2026), not a build-time value.

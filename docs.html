@@ -443,7 +443,7 @@
         <li><b>The agent's browser tools are missing:</b> restart the app (and the agent session) after an update — tools load at session start.</li>
         <li><b>The page panel is blank:</b> the Microsoft Edge WebView2 Runtime is missing or out of date. Install the free Evergreen runtime from Microsoft — see <a href="#requirements">System requirements</a>.</li>
         <li><b>The desktop tools do not answer:</b> the desktop-perception service starts with the app; if it was stopped, restart the app and start a new agent session.</li>
-        <li><b>Taskbar shows a generic icon:</b> fixed in 0.6.11; if Windows still caches it, pin the app or sign out/in once.</li>
+        <li><b>Taskbar shows a generic icon:</b> fixed in 0.7.1 — the app now claims its own Windows identity, so the taskbar and Alt+Tab list show the Agent Browser logo instead of a placeholder. If Windows still shows the old icon, pin the app or sign out and back in once so the shell refreshes its cache.</li>
         <li><b>The agent says “layout is stale”:</b> the page changed — it will refresh its view automatically; nothing for you to do.</li>
         <li><b>A page can't be read as text:</b> canvas/video content has no text — the agent captures just that region instead of the whole screen.</li>
         <li><b>The agent types into the terminal instead of the page:</b> click once on the page panel to give it focus, then ask again.</li>
@@ -517,6 +517,7 @@
         <table class="doc-table">
           <thead><tr><th>Version</th><th>What changed</th></tr></thead>
           <tbody>
+            <tr><td>0.7.1</td><td>The window now shows the Agent Browser icon in the taskbar and the Alt+Tab list instead of a generic placeholder, and saving a link confirms it with a visible message instead of silently doing nothing.</td></tr>
             <tr><td>0.7.0</td><td>The installer now ships the desktop-perception MCP server with its own private Python runtime, so it works on a machine with no Python installed — the download is bigger (55&nbsp;MB, installing to about 130&nbsp;MB on disk) but there is nothing else to install. The <b>+ Terminal</b> button no longer loses keyboard focus when you click it.</td></tr>
             <tr><td>0.6.11</td><td>Modern in-app update dialog, and multiple terminals side by side with a hideable panel.</td></tr>
             <tr><td>0.6.10</td><td>Open your saved account links directly, and download web files into the app.</td></tr>
