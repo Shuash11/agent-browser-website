@@ -109,7 +109,7 @@ exactly. The page shows `55 MB` and the first twelve hex digits of that digest.
 | App 0.7.0 release | release-manager | Background | `ses_da9a391a3ffe90s3KKkoKrUsdH` | agent-browser repo: commit, merge `origin/main`, bump to 0.7.0, push, tag, monitor CI | Done | Released | `v0.7.0` → `3f5e521`; CI and Release runs both **success** |
 | Website 0.7.0 release | release-manager | Foreground (same session) | `ses_da9a391a3ffe90s3KKkoKrUsdH` | website repo: commit and push the updated site | Done | Deployed | commits `766e8f2`, `b1aafce`; deployment `dpl_86hkgA3nkn5jxto3t1dAJS6KqaMo`, **Ready** |
 | App 0.7.1 release | release-manager | Background | `ses_da9a391a3ffe90s3KKkoKrUsdH` | agent-browser repo: bump to 0.7.1, push `main`, tag, monitor CI | Done | Released | `v0.7.1` → `9f979f2`; CI run `48129568870` and Release run `48129661251` both **success** |
-| Website 0.7.1 update | release-manager | Foreground (same session) | `ses_da9a391a3ffe90s3KKkoKrUsdH` | website repo: correct the icon claim, add the 0.7.1 notes, update the download button | Done | Deployed | commits `9301269` (docs) + `1e2b7d4` (homepage); deployment **Ready**, live page verified |
+| Website 0.7.1 update | release-manager | Foreground (same session) | `ses_da9a391a3ffe90s3KKkoKrUsdH` | website repo: correct the icon claim, add the 0.7.1 notes, update the download button | Done | Deployed | commits `9301269` (docs) + `53fae58` (homepage); deployment **Ready**, live page verified byte-identical to the commit |
 
 ### Verification of the published 0.7.1 installer (Lead, independent of the release manager)
 
@@ -158,12 +158,17 @@ The Lead proved the fix with a capture of the real running window: the fixed bui
 icon in the title bar, and a binary built from `origin/main` shows a generic green/white placeholder in the
 same place. The docs now say **0.7.1**.
 
-### Known limitation
+### Resolved: the published release notes described the wrong release
 
-The release notes GitHub publishes for `v0.7.0` are the workflow's existing text: they describe the
-harness-identity feature from an earlier release alongside the new bundle contents. The notes were left
-alone because rewriting them would mean editing `.github/workflows/release.yml`, which is release
-automation rather than approved work — flagged here for a follow-up.
+The release notes GitHub publishes were a **fixed string inside the release workflow**, so every release
+published the same text. `v0.7.1` shipped the taskbar-icon and saved-links-banner fixes but its notes
+described the harness-identity feature from an earlier release. The notes were wrong about the release, not
+merely incomplete.
+
+This is now fixed in the app repository. `scripts/release-notes.ps1` builds the notes from the commits between
+the previous tag and the tag being released, and the workflow passes that to `gh release create --notes-file`.
+The already-published `v0.7.0` and `v0.7.1` notes were corrected in place with `gh release edit --notes-file`;
+the tags, assets, digests and publish dates were not touched.
 
 ---
 
