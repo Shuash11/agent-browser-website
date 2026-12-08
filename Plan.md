@@ -108,8 +108,28 @@ exactly. The page shows `55 MB` and the first twelve hex digits of that digest.
 |---|---|---|---|---|---|---|---|
 | App 0.7.0 release | release-manager | Background | `ses_da9a391a3ffe90s3KKkoKrUsdH` | agent-browser repo: commit, merge `origin/main`, bump to 0.7.0, push, tag, monitor CI | Done | Released | `v0.7.0` → `3f5e521`; CI and Release runs both **success** |
 | Website 0.7.0 release | release-manager | Foreground (same session) | `ses_da9a391a3ffe90s3KKkoKrUsdH` | website repo: commit and push the updated site | Done | Deployed | commits `766e8f2`, `b1aafce`; deployment `dpl_86hkgA3nkn5jxto3t1dAJS6KqaMo`, **Ready** |
-| App 0.7.1 release | release-manager | Background | `ses_da9a391a3ffe90s3KKkoKrUsdH` | agent-browser repo: bump to 0.7.1, push `main`, tag, monitor CI | Running | Pending | — |
-| Website 0.7.1 update | release-manager | Foreground (same session) | `ses_da9a391a3ffe90s3KKkoKrUsdH` | website repo: correct the icon claim, add the 0.7.1 notes, update the download button | Pending | — | — |
+| App 0.7.1 release | release-manager | Background | `ses_da9a391a3ffe90s3KKkoKrUsdH` | agent-browser repo: bump to 0.7.1, push `main`, tag, monitor CI | Done | Released | `v0.7.1` → `9f979f2`; CI run `48129568870` and Release run `48129661251` both **success** |
+| Website 0.7.1 update | release-manager | Foreground (same session) | `ses_da9a391a3ffe90s3KKkoKrUsdH` | website repo: correct the icon claim, add the 0.7.1 notes, update the download button | Done | Deployed | commits `9301269` (docs) + `1e2b7d4` (homepage); deployment **Ready**, live page verified |
+
+### Verification of the published 0.7.1 installer (Lead, independent of the release manager)
+
+The release manager reported the published asset; the Lead downloaded that exact binary and **installed it for
+real** into a throwaway directory with a silent NSIS install, then verified the installed tree
+(`ab-pkg/smoke-published-install.py`): **18/18 passed**.
+
+- downloaded 55,113,010 bytes, SHA-256 `A2FB6BD038280BE5A2D7DF3CBB31A30B90AE8690BC1AC01ACDB4A95E55212267`,
+  matching GitHub's reported digest exactly
+- the installer lays down 129.1 MB, and the app, private Python runtime, Visual Observer server and llama.cpp
+  archive are all present (the llama archive matches its recorded SHA-256)
+- the observer service runs on the **bundled** interpreter and answers on its port (HTTP 401 = up and enforcing
+  its token); the observer MCP lists 18 tools and reaches the live service
+- the installed `opencode.jsonc` points at the bundled interpreter and is still valid JSON
+- the browser MCP server answers `initialize`
+- the user's global OpenCode config and the registry keys the installer writes are restored afterwards
+
+The homepage advertises **55 MB** — the decimal rounding of 55,113,010 bytes — and the checksum prefix
+`A2FB6BD03828`. The binary is a **different build** from v0.7.0 (55,113,010 vs 54,718,046 bytes) even though
+both round to "55 MB".
 
 ### Verification of the published 0.7.0 installer (Lead, independent of the release manager)
 
