@@ -21,14 +21,15 @@
   <div class="nav-links mono">
     <a href="#features">01 FEATURES</a>
     <a href="#how">02 HOW</a>
-    <a href="docs.html">03 DOCS</a>
-    <a href="donate.html">04 DONATE</a>
+    <a href="#harnesses">03 HARNESS</a>
+    <a href="docs.html">04 DOCS</a>
+    <a href="donate.html">05 DONATE</a>
     <a class="nav-cta" href="#download">DOWNLOAD ↓</a>
   </div>
 </nav>
 
 <header class="hero">
-  <p class="eyebrow reveal">v0.6.11 — WINDOWS 10/11 — NO ADMIN — FREE BETA</p>
+  <p class="eyebrow reveal">v0.7.0 — WINDOWS 10/11 — NO ADMIN — FREE BETA</p>
   <h1 class="reveal">A browser that<br><em>works while</em> you work.</h1>
   <p class="sub reveal">An AI agent lives beside your pages. It reads the real page —
   not a screenshot — then clicks, fills, drags and publishes for you.
@@ -120,22 +121,36 @@
   </div>
 </section>
 
+<section id="harnesses" class="section">
+  <h2 class="sec-title reveal"><span class="mono sec-no">03</span> Which agent drives it?</h2>
+  <p class="reveal sec-lead">An <b>agent harness</b> is the runtime that turns a model into an operating agent: it holds the
+  conversation, hands the model a set of tools, runs the loop, and applies your approval rules. The model itself only
+  reasons and produces text — it cannot click anything on its own.</p>
+  <div class="rows">
+    <div class="row reveal"><span class="mono row-no">01</span><div><h3>In the installer</h3><p>The browser-control and desktop-perception MCP servers, with a private Python runtime so they work on a machine that has never had Python installed.</p></div><span class="row-tag mono">2 MCP servers</span></div>
+    <div class="row reveal"><span class="mono row-no">02</span><div><h3>You install the harness</h3><p><b>OpenCode</b> is the harness this app is built and tested against. One command installs it; it is not bundled, so you choose what runs.</p></div><span class="row-tag mono">npm i -g opencode-ai</span></div>
+    <div class="row reveal"><span class="mono row-no">03</span><div><h3>You bring the model</h3><p>Your provider account and key, or a local model you already have. Agent Browser never talks to a model itself — it only exposes tools.</p></div><span class="row-tag mono">your key</span></div>
+    <div class="row reveal"><span class="mono row-no">04</span><div><h3>Any harness will do</h3><p>Browser control is a standard MCP server, so Claude Code, Gemini CLI, Codex and others can drive the same browser.</p></div><span class="row-tag mono">MCP</span></div>
+  </div>
+  <p class="mono dl-side reveal">DOCS → <a href="docs.html#harnesses">WHAT AN AGENT HARNESS IS, AND THE ONES AVAILABLE</a></p>
+</section>
+
 <section class="section counters-band">
   <div class="counter reveal"><b class="mono" data-count="40" data-suffix="+">40+</b><span>page tools the agent can use</span></div>
   <div class="counter reveal"><b class="mono" data-count="0">0</b><span>passwords typed — ever</span></div>
   <div class="counter reveal"><b class="mono" data-count="100" data-suffix="%">100%</b><span>local — nothing leaves your PC</span></div>
-  <div class="counter reveal"><b class="mono" data-count="45" data-suffix="/45">45/45</b><span>checks passing before each release</span></div>
+  <div class="counter reveal"><b class="mono" data-count="65" data-suffix="/65">65/65</b><span>checks passing before each release</span></div>
 </section>
 
 <section id="download" class="section dl">
-  <h2 class="sec-title reveal"><span class="mono sec-no">03</span> Get it</h2>
+  <h2 class="sec-title reveal"><span class="mono sec-no">04</span> Get it</h2>
   <div class="dl-panel reveal">
     <div class="dl-info">
-      <p class="mono dl-ver">AgentBrowser-Setup-0.6.11.exe</p>
-      <p class="mono dl-meta">28 MB · WINDOWS 10/11 64-BIT · NO ADMIN · SHA-256 528D84B58FD4B1CC…</p>
+      <p class="mono dl-ver">AgentBrowser-Setup-0.7.0.exe</p>
+      <p class="mono dl-meta">55 MB · WINDOWS 10/11 64-BIT · NO ADMIN · SHA-256 7D3F34283175…</p>
       <p class="dl-copy">Free while in beta. The app updates itself — and always asks first.</p>
     </div>
-    <a class="btn-fill" href="downloads/AgentBrowser-Setup-0.6.11.exe" download><span>Download .exe ↓</span></a>
+    <a class="btn-fill" href="https://github.com/Shuash11/agent-browser/releases/download/v0.7.0/AgentBrowser-Setup-0.7.0.exe"><span>Download .exe ↓</span></a>
   </div>
   <p class="mono dl-side reveal">DOCS → <a href="docs.html">EVERYTHING THE AGENT CAN DO, IN PLAIN LANGUAGE</a></p>
 </section>
