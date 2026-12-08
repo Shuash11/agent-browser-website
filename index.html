@@ -38,24 +38,56 @@
     <a class="btn-line" href="docs.html"><span>Read the docs</span></a>
   </div>
 
-  <figure class="console reveal" id="stage">
-    <div class="console-bar">
-      <span class="dots"><i></i><i></i><i></i></span>
-      <span class="console-title">agent-browser — live session</span>
-      <span class="console-live">● LIVE</span>
-    </div>
-    <div class="console-body">
-      <img src="assets/shot-app.png" alt="Agent Browser: agent terminal beside the browser, saved accounts on the new tab">
-      <div class="anno a1"><span class="anno-line"></span><span class="anno-label">AGENT PANEL — reads, clicks, types</span></div>
-      <div class="anno a2"><span class="anno-line"></span><span class="anno-label">YOUR SAVED ACCOUNTS — green dot = yours</span></div>
-      <div class="anno a3"><span class="anno-line"></span><span class="anno-label">ANY PAGE — full page structure, not pixels</span></div>
-    </div>
-  </figure>
+  <figure class="stage reveal" id="stage">
+    <div class="stage-frame">
+      <div class="stage-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="stage-title">agent-browser — OpenCode agent · YouTube demo</span>
+        <span class="stage-badge">REAL CLICK · RECORDED</span>
+      </div>
 
-  <div class="ticker mono reveal" id="ticker" aria-label="Example of real agent tool activity">
-    <span class="ticker-label">AGENT LOG</span>
-    <div class="ticker-lines" id="tickerLines"></div>
-  </div>
+      <div class="stage-tabs mono" role="tablist" aria-label="Moments in the recording">
+        <button type="button" class="stage-tab is-active" id="stageTabSearch" role="tab"
+                aria-selected="true" aria-controls="stagePanel" tabindex="0"
+                data-step="search" data-seek="1">
+          <span class="stage-tab-no">01</span> SEARCH
+        </button>
+        <button type="button" class="stage-tab" id="stageTabClick" role="tab"
+                aria-selected="false" aria-controls="stagePanel" tabindex="-1"
+                data-step="click" data-seek="6.6">
+          <span class="stage-tab-no">02</span> THE CLICK
+        </button>
+        <button type="button" class="stage-tab" id="stageTabResult" role="tab"
+                aria-selected="false" aria-controls="stagePanel" tabindex="-1"
+                data-step="result" data-seek="8.8">
+          <span class="stage-tab-no">03</span> RESULT
+        </button>
+      </div>
+
+      <div class="stage-panel" id="stagePanel" role="tabpanel" aria-labelledby="stageTabSearch">
+        <div class="stage-media">
+          <video class="stage-video" id="stageVideo"
+                 src="assets/agent-browser-demo.mp4"
+                 poster="assets/agent-browser-demo-poster.jpg"
+                 muted autoplay loop playsinline preload="auto" tabindex="-1"
+                 disablepictureinpicture
+                 aria-label="Screen recording: Agent Browser searches YouTube and really clicks the official Blender Big Buck Bunny result"></video>
+          <span class="stage-click-flag mono" id="stageClickFlag" aria-hidden="true">
+            <i></i> REAL MOUSE CLICK · 00:07
+          </span>
+        </div>
+        <div class="stage-progress" aria-hidden="true">
+          <span class="stage-progress-fill" id="stageProgressFill"></span>
+          <i class="stage-mark mark-click"></i>
+          <i class="stage-mark mark-result"></i>
+        </div>
+      </div>
+    </div>
+    <figcaption class="stage-note">
+      <span id="stageCaption" aria-live="polite">A real screen recording: OpenCode — the agent in the left panel — finds the official Blender result on YouTube, then the mouse cursor clicks it. Nothing is scripted.</span>
+      <a href="docs.html">See the real tools →</a>
+    </figcaption>
+  </figure>
 </header>
 
 <div class="marquee mono" aria-hidden="true">

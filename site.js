@@ -1,6 +1,7 @@
 /* Agent Browser site — motion system. Zero dependencies.
-   Motion tokens: micro 120ms · standard 220ms · entrance 600ms · ticker 26ms/char.
-   Easing: enter cubic-bezier(0.22,1,0.36,1). All transforms/opacity (compositor-friendly). */
+   Motion tokens: micro 120ms · standard 220ms · entrance 600ms.
+   Easing: enter cubic-bezier(0.22,1,0.36,1). All transforms/opacity (compositor-friendly).
+   The hero recording (assets/agent-browser-demo.mp4) is driven by section 3 below. */
 (function () {
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -25,66 +26,7 @@
     reveals.forEach(function (el) { el.classList.add("in"); });
   }
 
-  /* ---- 2. console annotations draw when the screenshot enters ---- */
-  var console_ = document.getElementById("stage");
-  if (console_ && "IntersectionObserver" in window && !reduced) {
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { console_.classList.add("in"); cio.unobserve(en.target); }
-      });
-    }, { threshold: 0.4 });
-    cio.observe(console_);
-  } else if (console_) {
-    console_.classList.add("in");
-  }
-
-  /* ---- 3. live agent ticker — types real tool calls, loops forever ---- */
-  var ticker = document.getElementById("tickerLines");
-  var LINES = [
-    { tool: "browser_page_state {}", ok: "7 controls · canvas 220x120 · 0 dialogs" },
-    { tool: "browser_saved_links {query:\"facebook\"}", ok: "1 link — your page" },
-    { tool: "browser_navigate {}", ok: "new tab opened — your tab kept" },
-    { tool: "browser_fill {target:\"Message\"}", ok: "typed · verified" },
-    { tool: "browser_click_id {id:\"e12\", verify:true}", ok: "changed: true" },
-    { tool: "browser_drag_id {from:\"e6\", to:\"e7\"}", ok: "dropped: true" },
-    { tool: "browser_screenshot {id:\"e12\"}", ok: "region JPEG — small, fast" },
-    { tool: "password probe", ok: "refused — hard block" }
-  ];
-  function staticTicker() {
-    if (!ticker) return;
-    ticker.innerHTML = LINES.slice(0, 4).map(function (l) {
-      return '<span class="ln"><span class="tool">› ' + l.tool + '</span> <span class="ok">OK</span> ' + l.ok + "</span>";
-    }).join("");
-  }
-  if (!ticker) return;
-  if (reduced) { staticTicker(); return; }
-  var li = 0;
-  function nextLine() {
-    var line = LINES[li % LINES.length]; li++;
-    var ln = document.createElement("span");
-    ln.className = "ln";
-    var toolSpan = document.createElement("span"); toolSpan.className = "tool"; toolSpan.textContent = "› " + line.tool;
-    var rest = document.createTextNode("  ");
-    ln.appendChild(toolSpan); ln.appendChild(rest);
-    ticker.appendChild(ln);
-    while (ticker.children.length > 4) ticker.removeChild(ticker.firstChild);
-    var full = " OK " + line.ok;
-    var ci = 0;
-    (function typeRest() {
-      if (ci < full.length) {
-        rest.textContent += full.charAt(ci++);
-        setTimeout(typeRest, 24 + Math.random() * 22);
-      } else {
-        var okEl = document.createElement("span");
-        okEl.className = "ok";
-        ln.appendChild(okEl);
-        setTimeout(nextLine, 1500);
-      }
-    })();
-  }
-  nextLine();
-
-  /* ---- 3b. QR donation modal ---- */
+  /* ---- 2. QR donation modal ---- */
   var qrModal = document.getElementById("qrModal");
   var qrImg = document.getElementById("qrModalImg");
   var qrApp = document.getElementById("qrModalApp");
@@ -133,4 +75,67 @@
     }, { threshold: 0.5 });
     counters.forEach(function (el) { cio2.observe(el); });
   }
+
+  /* ---- 5. hero demo chapters: seek to the real click moment ---- */
+  function initDemoChapters() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".stage-tab"));
+    var video = document.getElementById("stageVideo");
+    var panel = document.getElementById("stagePanel");
+    var caption = document.getElementById("stageCaption");
+    var flag = document.getElementById("stageClickFlag");
+    var fill = document.getElementById("stageProgressFill");
+    if (!tabs.length || !video || !panel) return;
+
+    var copy = {
+      search: "A real screen recording: OpenCode, the agent in the left panel, reads the YouTube results and finds the official Blender upload — no screenshots, no script.",
+      click: "Watch the real mouse cursor: OpenCode clicks the official result at 00:07 and the page changes.",
+      result: "The watch page opens. OpenCode did it on your desktop — no sign-in, likes, subscriptions or posts."
+    };
+    var clickFrom = 6.4, clickTo = 8;
+
+    function select(tab, seek) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+      });
+      panel.setAttribute("aria-labelledby", tab.id);
+      if (caption) caption.textContent = copy[tab.dataset.step] || "";
+      if (seek) {
+        try { video.currentTime = parseFloat(tab.dataset.seek) || 0; } catch (err) {}
+        if (video.paused && video.play) {
+          var playing = video.play();
+          if (playing && playing.catch) playing.catch(function () {});
+        }
+      }
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { select(tab, true); });
+      tab.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = tabs[(i + 1) % tabs.length];
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === "Home") next = tabs[0];
+        else if (e.key === "End") next = tabs[tabs.length - 1];
+        if (!next) return;
+        e.preventDefault();
+        next.focus();
+        select(next, true);
+      });
+    });
+
+    function sync() {
+      var now = video.currentTime || 0;
+      if (fill && video.duration) {
+        fill.style.width = Math.min(100, now / video.duration * 100) + "%";
+      }
+      if (flag) flag.classList.toggle("is-firing", now >= clickFrom && now <= clickTo);
+    }
+
+    video.addEventListener("timeupdate", sync);
+    sync();
+  }
+  initDemoChapters();
 })();

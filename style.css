@@ -93,55 +93,95 @@ h1 em::after { content: "_"; animation: caret 1.1s steps(2) infinite; }
 .btn-line:hover::before { transform: scaleX(1); }
 .btn-line span { position: relative; z-index: 1; }
 
-/* console screenshot */
-.console {
-  margin: 56px auto 0; max-width: 920px; text-align: left;
-  border: 1px solid var(--line2); border-radius: 10px; overflow: hidden;
-  background: var(--panel);
-  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6);
-  position: relative;
+/* ---- hero stage: real screen recording ---- */
+.stage {
+  margin: 48px auto 0; max-width: 980px; text-align: left;
 }
-.console-bar {
-  display: flex; align-items: center; gap: 14px;
+.stage-frame {
+  border: 1px solid var(--line2); border-radius: 10px; overflow: hidden;
+  background: var(--panel); box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6);
+}
+.stage-bar {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--panel2);
 }
 .dots { display: flex; gap: 6px; }
 .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line2); }
-.dots i:first-child { background: #ff5f57; } .dots i:nth-child(2) { background: #febc2e; } .dots i:last-child { background: #30d158; }
-.console-title { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
-.console-live { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--green); letter-spacing: 0.14em; }
-.console-live::before { content: "● "; animation: blink 2s steps(2) infinite; }
-.console-body { position: relative; }
-.console-body img { display: block; width: 100%; }
-
-/* annotations — draw in */
-.anno { position: absolute; pointer-events: none; }
-.anno-label {
-  display: inline-block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
-  color: var(--amber); background: rgba(10, 10, 16, 0.85);
-  border: 1px solid rgba(255, 179, 64, 0.4); border-radius: 3px; padding: 4px 8px;
+.dots i:first-child { background: #ff5f57; }
+.dots i:nth-child(2) { background: #febc2e; }
+.dots i:last-child { background: #30d158; }
+.stage-title { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+.stage-badge {
+  margin-left: auto; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em;
+  color: var(--green); border: 1px solid rgba(48, 209, 88, 0.4); border-radius: 3px;
+  padding: 4px 8px; background: rgba(48, 209, 88, 0.06);
 }
-.anno-line { display: block; height: 1px; background: var(--amber);
-  transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--enter) 0.2s; }
-.a1 { top: 34%; left: -8px; } .a1 .anno-line { width: 70px; }
-.a2 { top: 46%; right: -12px; text-align: right; } .a2 .anno-line { width: 84px; transform-origin: right; }
-.a3 { bottom: 18%; left: 4%; } .a3 .anno-line { width: 56px; }
-.console.in .anno-line { transform: scaleX(1); }
-.anno-label { opacity: 0; transition: opacity 0.3s ease 0.55s; }
-.console.in .anno-label { opacity: 1; }
-.a2 .anno-line { transform-origin: right; }
 
-/* ticker — the live agent log */
-.ticker {
-  max-width: 920px; margin: 0 auto; text-align: left;
-  border: 1px solid var(--line); border-top: none; background: var(--panel2);
-  border-radius: 0 0 10px 10px; padding: 14px 16px; min-height: 132px;
+/* chapter tabs — each one seeks the recording to a real moment */
+.stage-tabs {
+  display: flex; border-bottom: 1px solid var(--line); background: var(--panel2);
+  overflow-x: auto; scrollbar-width: none;
 }
-.ticker-label { font-size: 10px; letter-spacing: 0.2em; color: var(--green); display: block; margin-bottom: 8px; }
-.ticker-lines { font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.9; min-height: 96px; }
-.ticker-lines .ln { display: block; white-space: nowrap; overflow: hidden; }
-.ticker-lines .ok { color: var(--green); }
-.ticker-lines .tool { color: var(--cyan); }
+.stage-tabs::-webkit-scrollbar { display: none; }
+.stage-tab {
+  flex: 1 0 auto; min-width: 0; display: flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 12px 10px; border: 0; border-bottom: 2px solid transparent;
+  background: transparent; color: var(--muted); cursor: pointer; white-space: nowrap;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+  transition: color var(--t), background var(--t), border-color var(--t);
+}
+.stage-tab-no { color: var(--cyan); opacity: 0.75; transition: color var(--t), opacity var(--t); }
+.stage-tab:hover { color: var(--text); background: rgba(242, 244, 248, 0.04); }
+.stage-tab[aria-selected="true"] {
+  color: var(--text); background: rgba(77, 216, 255, 0.06); border-bottom-color: var(--cyan);
+}
+.stage-tab[aria-selected="true"] .stage-tab-no { color: var(--cyan); opacity: 1; }
+.stage-tab[data-step="click"]:hover,
+.stage-tab[data-step="click"][aria-selected="true"] {
+  color: var(--green); background: rgba(48, 209, 88, 0.07); border-bottom-color: var(--green);
+}
+.stage-tab[data-step="click"][aria-selected="true"] .stage-tab-no { color: var(--green); }
+.stage-tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: -3px; }
+
+/* the media box owns the aspect ratio, so nothing shifts while the clip loads */
+.stage-media {
+  position: relative; margin: 0; aspect-ratio: 1680 / 1050;
+  background: var(--ink); overflow: hidden;
+}
+.stage-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; display: block; background: var(--ink);
+}
+.stage-click-flag {
+  position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 7px;
+  font-size: 9.5px; letter-spacing: 0.1em; color: var(--green);
+  background: rgba(10, 10, 16, 0.86); border: 1px solid rgba(48, 209, 88, 0.4);
+  border-radius: 3px; padding: 5px 8px; opacity: 0.72;
+  transition: opacity var(--t), box-shadow var(--t), border-color var(--t);
+}
+.stage-click-flag i {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block;
+}
+.stage-click-flag.is-firing {
+  opacity: 1; border-color: var(--green); box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.14);
+}
+.stage-click-flag.is-firing i { animation: clickPulse 0.65s ease-in-out infinite alternate; }
+@keyframes clickPulse { to { transform: scale(1.7); opacity: 0.45; } }
+
+.stage-progress { position: relative; height: 3px; background: var(--line); }
+.stage-progress-fill {
+  position: absolute; inset: 0 auto 0 0; width: 0; background: var(--cyan);
+}
+.stage-mark { position: absolute; top: -2px; width: 2px; height: 7px; background: var(--green); }
+.mark-click { left: 53%; }
+.mark-result { left: 71%; }
+
+.stage-note {
+  margin: 16px auto 0; max-width: 980px; font-size: 12.5px;
+  color: var(--muted); text-align: center;
+}
+.stage-note a { color: var(--cyan); margin-left: 8px; white-space: nowrap; }
+
 
 /* marquee */
 .marquee { overflow: hidden; border-block: 1px solid var(--line); margin-top: 72px; }
@@ -295,12 +335,24 @@ h1 em::after { content: "_"; animation: caret 1.1s steps(2) infinite; }
   .row-tag { display: none; }
   .how-track { flex-direction: column; gap: 26px; }
   .how-line { display: none; }
-  .anno { display: none; }
+}
+
+/* ---- stage: keep the recording and its tabs legible on small screens ---- */
+@media (max-width: 780px) {
+  .stage-badge { margin-left: 0; }
+  .stage-tab { font-size: 10px; letter-spacing: 0.08em; padding: 10px 7px; gap: 5px; }
+}
+@media (max-width: 420px) {
+  .stage { margin-top: 36px; }
+  .stage-bar { gap: 8px; }
+  .stage-title { font-size: 10px; }
+  .stage-tab { font-size: 9px; letter-spacing: 0.05em; padding: 9px 5px; gap: 4px; }
+  .stage-click-flag { font-size: 8px; left: 8px; bottom: 8px; }
+  .stage-note { font-size: 12px; }
+  .stage-note a { display: block; margin: 4px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
-  .anno-line { transform: scaleX(1); } .anno-label { opacity: 1; }
-  .ticker-lines::after { content: ""; }
 }
