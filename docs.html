@@ -7,6 +7,17 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="assets/app.ico" type="image/x-icon">
 <meta name="description" content="Complete, plain-language documentation for Agent Browser: install, system requirements, agent harnesses, MCP servers, configuration, privacy, shortcuts, troubleshooting and uninstall.">
+<meta name="theme-color" content="#0a0a10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent Browser">
+<meta property="og:title" content="Documentation — Agent Browser">
+<meta property="og:description" content="Complete, plain-language documentation for Agent Browser: install, system requirements, agent harnesses, MCP servers, configuration, privacy, shortcuts, troubleshooting and uninstall.">
+<meta property="og:url" content="https://agent-browser-website-de-vj-oash.vercel.app/docs.html">
+<meta property="og:image" content="https://agent-browser-website-de-vj-oash.vercel.app/assets/preview-home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Documentation — Agent Browser">
+<meta name="twitter:description" content="Complete, plain-language documentation for Agent Browser: install, system requirements, agent harnesses, MCP servers, configuration, privacy, shortcuts, troubleshooting and uninstall.">
+<meta name="twitter:image" content="https://agent-browser-website-de-vj-oash.vercel.app/assets/preview-home.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="docs-body">
@@ -63,7 +74,7 @@
     <p id="docEmpty" class="doc-empty" hidden>Nothing here matches that search. Try a shorter word — or
       <a href="#trouble">ask for help</a>.</p>
 
-    <p class="doc-meta">Last updated 8 December 2026 · press <b>/</b> or <b>Ctrl</b>+<b>K</b> to search</p>
+    <p class="doc-meta">Last updated 11 December 2026 · press <b>/</b> or <b>Ctrl</b>+<b>K</b> to search</p>
 
     <nav class="doc-toc" aria-label="On this page">
       <b>On this page</b>
@@ -251,17 +262,17 @@
       <h2>The MCP servers</h2>
       <p>MCP — the Model Context Protocol — is the standard way for an agent to be given tools. Agent Browser runs two servers, and they are the only things that can actually touch your browser.</p>
 
-      <h3><code>agent-browser</code> — 47 tools</h3>
+      <h3><code>agent-browser</code> — 49 tools</h3>
       <p>This server <i>is</i> the app. It acts on the page you are looking at and reports back exactly what changed.</p>
       <ul>
-        <li><b>Reading:</b> <code>browser_page_text</code>, <code>browser_page_elements</code>, <code>browser_page_state</code>, <code>browser_layout</code>, <code>browser_get_viewport</code>.</li>
+        <li><b>Reading:</b> <code>browser_page_text</code>, <code>browser_wait_for_text</code> (polls the page until expected text appears — a timeout reports <code>found:false</code>, not an error), <code>browser_page_elements</code>, <code>browser_page_state</code>, <code>browser_layout</code>, <code>browser_get_viewport</code>.</li>
         <li><b>Acting:</b> <code>browser_click</code>, <code>browser_click_id</code>, <code>browser_type</code>, <code>browser_type_id</code>, <code>browser_fill</code>, <code>browser_key</code>, <code>browser_hover</code>, <code>browser_move</code>, <code>browser_focus</code>, <code>browser_drag</code>, <code>browser_drag_id</code>.</li>
         <li><b>Scrolling:</b> <code>browser_scroll</code>, <code>browser_scroll_dom</code>, <code>browser_scroll_into_view</code>, <code>browser_scroll_to</code>.</li>
         <li><b>Navigating:</b> <code>browser_navigate</code>, <code>browser_search</code>, <code>browser_back</code>, <code>browser_forward</code>, <code>browser_reload</code>, <code>browser_new_tab</code>, <code>browser_list_tabs</code>, <code>browser_focus_tab</code>, <code>browser_close_tab</code>, <code>browser_act</code>.</li>
         <li><b>Seeing:</b> <code>browser_screenshot</code> — a last resort, for canvas, video and layout problems.</li>
         <li><b>Your files:</b> <code>browser_shared_list</code>, <code>browser_shared_read</code>, <code>browser_shared_write</code>, <code>browser_shared_dir</code>, <code>browser_files</code>.</li>
         <li><b>Your accounts:</b> <code>browser_saved_links</code>, <code>browser_open_saved</code> — read-only, and never able to read a credential.</li>
-        <li><b>The harness:</b> <code>browser_help</code>, <code>browser_policy</code>, <code>browser_dock</code>, <code>browser_model_load</code>, <code>browser_model_status</code>, <code>browser_model_use</code>, <code>browser_model_stop</code>, <code>browser_download</code>, <code>browser_save_image</code>.</li>
+        <li><b>The harness:</b> <code>browser_help</code>, <code>browser_policy</code>, <code>browser_dock</code>, <code>browser_model_load</code>, <code>browser_model_status</code>, <code>browser_model_use</code>, <code>browser_model_stop</code>, <code>browser_download</code>, <code>browser_save_image</code>, <code>browser_upload_files</code> (attaches a local file to a page's file input without the native picker).</li>
       </ul>
       <p>Navigation opens a <b>new tab</b> by default, so the page you are reading is never taken away from you. The agent switches tabs only when you ask it to.</p>
 
@@ -517,6 +528,9 @@
         <table class="doc-table">
           <thead><tr><th>Version</th><th>What changed</th></tr></thead>
           <tbody>
+            <tr><td>0.7.5</td><td>Updates are staged as pending and installed without killing your session (the legacy kill-based updater is gone), and images dropped into the files drawer are imported as binary data instead of garbled text.</td></tr>
+            <tr><td>0.7.4</td><td>The new-tab shortcuts gain an edit mode for hiding and reordering them; tabs the agent opened are marked and can be closed in bulk from the tab menu; images preview inline in the shared-files drawer.</td></tr>
+            <tr><td>0.7.3</td><td>Agents can attach files to a page's file input directly with <code>browser_upload_files</code>, no native picker; the launcher defers a pending update while agent bridges are still using the app.</td></tr>
             <tr><td>0.7.2</td><td>Clean tab strip with Recently closed recovery; launcher stages updates and installs on next start without killing the session (legacy in-app updater unchanged).</td></tr>
             <tr><td>0.7.1</td><td>The window now shows the Agent Browser icon in the taskbar and the Alt+Tab list instead of a generic placeholder, and saving a link confirms it with a visible message instead of silently doing nothing.</td></tr>
             <tr><td>0.7.0</td><td>The installer now ships the desktop-perception MCP server with its own private Python runtime, so it works on a machine with no Python installed — the download is bigger (55&nbsp;MB, installing to about 130&nbsp;MB on disk) but there is nothing else to install. The <b>+ Terminal</b> button no longer loses keyboard focus when you click it.</td></tr>

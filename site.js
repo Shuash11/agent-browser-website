@@ -282,6 +282,13 @@
     var fill = document.getElementById("stageProgressFill");
     if (!tabs.length || !video || !panel) return;
 
+    /* Reduced motion: never autoplay the recording. The poster frame stays;
+       the chapter tabs below still seek/play on explicit user request. */
+    if (reduced) {
+      video.removeAttribute("autoplay");
+      try { video.pause(); } catch (err) {}
+    }
+
     var copy = {
       search: "A real screen recording: OpenCode, the agent in the left panel, reads the YouTube results and finds the official Blender upload — no screenshots, no script.",
       click: "Watch the real mouse cursor: OpenCode clicks the official result at 00:07 and the page changes.",
