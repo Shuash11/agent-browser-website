@@ -282,12 +282,12 @@
     var fill = document.getElementById("stageProgressFill");
     if (!tabs.length || !video || !panel) return;
 
-    /* Reduced motion: never autoplay the recording. The poster frame stays;
-       the chapter tabs below still seek/play on explicit user request. */
-    if (reduced) {
-      video.removeAttribute("autoplay");
-      try { video.pause(); } catch (err) {}
-    }
+    // The user explicitly requested this short hero demo to autoplay and loop,
+    // including in Agent Browser where reduced-motion is reported as enabled.
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.autoplay = true;
 
     var copy = {
       search: "A real screen recording: OpenCode, the agent in the left panel, reads the YouTube results and finds the official Blender upload — no screenshots, no script.",
